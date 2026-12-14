@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edney Fernandes · Acervo Musical</title>
+<meta name="description" content="Edney Fernandes, compositor, cantor e percussionista de São Miguel Paulista. Obras que o tempo não apagou.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%231F2B20%22/%3E%3Ctext x=%2232%22 y=%2243%22 font-family=%22Arial%22 font-size=%2230%22 fill=%22%23A98B5B%22 text-anchor=%22middle%22%3EEF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: editorial, sereno, emocionado, igual ao Instagram do acervo
+   IDEA: uma revista de arquivo que se abre em capítulos numerados
+   PICTURE: retrato em arco sobre veludo verde vivo; a página da CAVACO subindo até ficar legível
+   COLOUR and TYPE: verde floresta, marfim, dourado envelhecido; Poppins Light em caixa alta espaçada
+   LAYOUT: capítulos 00 a 10 com fio dourado vertical, cenas que travam e se desenrolam */
+:root{--g:#1F2B20;--g2:#2E3B2C;--gk:#0E130F;--iv:#ECE8DC;--au:#A98B5B;--au2:#C9AE7E}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--gk);color:var(--iv);font:300 16px/1.7 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.caps{text-transform:uppercase;letter-spacing:.32em;font-weight:300}
+.lab{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--au);font-weight:400}
+.num{font-size:30px;font-weight:200;color:var(--au);letter-spacing:.04em;line-height:1}
+.tag{display:inline-block;background:var(--g);color:var(--iv);font-size:14px;padding:8px 16px;font-weight:300}
+.tag.lt{background:rgba(14,19,15,.75);backdrop-filter:blur(6px)}
+.chap{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+.rule{width:1px;background:var(--au);transform-origin:top;height:120px}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px max(5vw,20px);mix-blend-mode:difference;color:#ECE8DC}
+header .lg{display:grid;gap:2px}
+header .lg b{font-weight:300;letter-spacing:.42em;font-size:13px}
+header .lg i{font-style:normal;font-size:9px;letter-spacing:.5em;opacity:.7}
+.foot{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:26px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--au);z-index:3}
+
+/* CAPA */
+#capa{position:relative;height:200vh}
+#capa .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--g)}
+#velvet{position:absolute;inset:0;width:100%;height:100%}
+#capa .grain,.paper::before{content:'';position:absolute;inset:-50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.07;pointer-events:none;animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+.capa-in{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:4vw;padding:110px max(5vw,20px) 80px}
+@media(max-width:820px){.capa-in{grid-template-columns:1fr;align-content:end;padding-bottom:90px}}
+.ttl{font-size:clamp(2.3rem,5.8vw,5.8rem);line-height:1.04;font-weight:200;letter-spacing:.12em;white-space:nowrap;text-transform:uppercase;margin:26px 0 18px}
+.ttl .ln{display:block;overflow:hidden}
+.ttl .ch{display:inline-block;transform:translateY(105%)}
+.sub{font-size:clamp(1.05rem,1.8vw,1.35rem);color:var(--iv);opacity:0;margin-bottom:22px;letter-spacing:.06em}
+.arch{position:relative;justify-self:center;width:min(36vw,420px);aspect-ratio:3/4.2;border-radius:999px 999px 6px 6px;overflow:hidden;clip-path:inset(100% 0 0 0 round 999px 999px 6px 6px);box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.arch img{width:100%;height:125%;object-fit:cover;object-position:60% 25%;filter:sepia(.18) saturate(.92)}
+.arch::after{content:'';position:absolute;inset:0;border:1px solid rgba(201,174,126,.55);border-radius:inherit;pointer-events:none}
+@media(max-width:820px){#capa .foot{display:none}.capa-in>div:last-child{order:-1}.arch{width:44vw}.ring{width:44vw}.capa-in{align-content:center;gap:24px;padding-top:90px}.ill{width:56px}.ttl{margin:16px 0 12px}}
+.ring{position:absolute;left:50%;top:50%;width:min(36vw,420px);aspect-ratio:1;border:1px solid var(--au);border-radius:50%;translate:-50% -50%;opacity:0;pointer-events:none}
+.ill{width:84px;height:auto;margin-bottom:6px}
+.ill path,.ill circle,.ill ellipse,.ill line{fill:none;stroke:var(--au);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+#curtain{position:absolute;inset:0;z-index:5;background:var(--iv);clip-path:inset(100% 0 0 0);pointer-events:none}
+
+/* IMPRENSA */
+#imprensa{position:relative;height:420vh}
+#imprensa .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--iv);color:var(--gk)}
+.paper{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.paper::before{opacity:.12;animation:none}
+.paper::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,.55),transparent 60%),radial-gradient(ellipse at 90% 100%,rgba(169,139,91,.14),transparent 55%)}
+.imp-in{position:relative;z-index:2;height:100%;padding:110px max(5vw,20px) 80px;display:grid;grid-template-columns:.9fr 1.1fr;gap:4vw;align-items:center}
+@media(max-width:820px){.imp-in{grid-template-columns:1fr;align-content:start;gap:20px}}
+.imp-txt h2{font-size:clamp(1.5rem,3vw,2.5rem);font-weight:300;letter-spacing:.14em;line-height:1.35;text-transform:uppercase;color:var(--gk);margin:20px 0 16px}
+.imp-txt h2 .w{display:inline-block;opacity:0;transform:translateY(18px)}
+.stage{position:relative;height:min(76svh,780px);display:grid;place-items:center}
+@media(max-width:820px){.stage{height:58svh}}
+.mag{position:absolute;height:100%;aspect-ratio:954/1296;box-shadow:0 30px 80px rgba(14,19,15,.35),0 4px 12px rgba(14,19,15,.2);transform-origin:50% 60%;will-change:transform}
+.mag img{width:100%;height:100%;object-fit:cover}
+.mag .cap{position:absolute;left:0;right:0;bottom:-46px;font-size:11px;letter-spacing:.2em;color:#4b5a4a;text-align:center}
+.clip{position:absolute;height:72%;aspect-ratio:3/4;box-shadow:0 30px 70px rgba(14,19,15,.35);background:#fff;padding:3%;will-change:transform}
+.clip img{width:100%;height:100%;object-fit:cover;filter:sepia(.25)}
+.quote{position:absolute;inset:0;display:grid;align-content:center;gap:18px;padding:0 4%;pointer-events:none}
+.quote .ql{font-size:clamp(1.15rem,2.4vw,2rem);font-weight:300;letter-spacing:.1em;line-height:1.35;text-transform:uppercase;color:var(--gk);opacity:0;transform:translateY(24px);filter:blur(6px);padding-left:18px;border-left:1px solid var(--au)}
+.quote .lab{opacity:0}
+.cliptag{position:absolute;left:-6%;bottom:-18px;font-size:12px;white-space:nowrap;opacity:0}
+.quote .tag{justify-self:start;opacity:0}
+.imp-txt .rule{background:var(--au)}
+.imp-txt .num,.imp-txt .lab{color:#8a7046}
+.cuica path,.cuica ellipse,.cuica line{fill:none;stroke:#8a7046;stroke-width:1.2;stroke-linecap:round}
+#imprensa .foot{color:#8a7046}
+.hint{position:absolute;right:max(5vw,20px);top:50%;writing-mode:vertical-rl;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:#8a7046;z-index:3}
+
+/* player */
+.listen{display:inline-flex;align-items:center;gap:12px;margin-top:20px;background:none;border:0;color:var(--au2);font:400 11px Poppins;letter-spacing:.32em;text-transform:uppercase;cursor:pointer;padding:6px 0;border-bottom:1px solid rgba(201,174,126,.4)}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px}.eq i{width:2px;height:4px;background:var(--au2);transition:height .3s}
+.playing .eq i{animation:eq .9s ease-in-out infinite}.playing .eq i:nth-child(2){animation-delay:.2s}.playing .eq i:nth-child(3){animation-delay:.45s}.playing .eq i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:3px}50%{height:14px}}
+#player{position:fixed;left:max(3vw,14px);bottom:max(3vw,14px);z-index:60;display:flex;align-items:center;gap:14px;padding:8px 20px 8px 8px;border-radius:999px;background:rgba(14,19,15,.82);backdrop-filter:blur(12px);border:1px solid rgba(169,139,91,.45);color:var(--iv);max-width:min(92vw,420px);box-shadow:0 18px 40px rgba(0,0,0,.35);transform:translateY(140%);transition:transform 1s cubic-bezier(.22,1,.36,1)}
+#player.show{transform:none}
+#pp{position:relative;width:48px;height:48px;flex:none;border-radius:50%;border:0;cursor:pointer;color:var(--gk);background:none;display:grid;place-items:center}
+#pp .mini{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--au2) 0 22%,#111 23% 25%,transparent 26%),repeating-radial-gradient(circle,#0d0d0d 0 1.2px,#1b1b1b 1.2px 2.4px)}
+#player.playing #pp .mini{animation:spin 2.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#ico{position:relative;z-index:1;color:var(--gk)}
+.pinfo{display:grid;gap:2px;min-width:0}
+.pinfo b{font-weight:400;font-size:13px;letter-spacing:.08em}
+.pinfo span{font-size:10px;letter-spacing:.14em;color:var(--au2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{display:block;height:1px;background:rgba(236,232,220,.18);margin-top:6px;position:relative}
+#bar{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--au2)}
+#nx{background:none;border:0;color:var(--au2);cursor:pointer;padding:6px;margin-left:2px;opacity:.8}#nx:hover{opacity:1}
+@media(max-width:600px){.pinfo span{max-width:50vw}}
+
+
+/* ===== geral das novas salas ===== */
+.sec{position:relative}
+.pad{padding:120px max(5vw,20px)}
+.ivory{background:var(--iv);color:var(--gk)}
+.ivory .num,.ivory .lab{color:#8a7046}
+.ivory .rule{background:var(--au)}
+.green{background:var(--g);color:var(--iv)}
+.deep{background:var(--gk);color:var(--iv)}
+.h2{font-size:clamp(1.5rem,3.2vw,2.7rem);font-weight:300;letter-spacing:.14em;line-height:1.3;text-transform:uppercase;margin:20px 0 16px}
+.h2 .w{display:inline-block}
+.lead{max-width:56ch;font-size:clamp(1rem,1.4vw,1.15rem);line-height:1.8;opacity:.9}
+.ill.dk path,.ill.dk circle,.ill.dk ellipse,.ill.dk line{stroke:#8a7046}
+.rv{opacity:0;transform:translateY(30px)}
+.ulink{display:inline-flex;align-items:center;gap:12px;background:none;border:0;border-bottom:1px solid currentColor;padding:6px 0;font:400 11px Poppins;letter-spacing:.32em;text-transform:uppercase;color:var(--au2);cursor:pointer}
+.ivory .ulink{color:#8a7046}
+.ulink .ar{transition:transform .4s}.ulink:hover .ar{transform:translateX(6px)}
+.secfoot{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--au);padding:0 max(5vw,20px) 26px}
+.ivory .secfoot{color:#8a7046}
+
+/* menu */
+header .hr{display:flex;align-items:center;gap:26px}@media(max-width:600px){#mbtn>span{display:none}header .hr{gap:16px}header .lg b{font-size:11px;letter-spacing:.32em}}.langs{display:flex;gap:10px}.langs button{background:none;border:0;color:inherit;font:400 10px Poppins;letter-spacing:.24em;opacity:.5;cursor:pointer;padding:4px 0}.langs button.on{opacity:1;border-bottom:1px solid currentColor}
+#mbtn{background:none;border:0;color:inherit;font:400 10px Poppins;letter-spacing:.42em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:12px}
+#mbtn i{display:grid;gap:5px}#mbtn i b{display:block;width:22px;height:1px;background:currentColor}
+#menu{position:fixed;inset:0;z-index:70;background:var(--g);color:var(--iv);display:grid;align-content:center;padding:90px max(6vw,24px) 60px;clip-path:circle(0% at 95% 4%);transition:clip-path 1s cubic-bezier(.77,0,.18,1);overflow:auto}
+#menu.open{clip-path:circle(150% at 95% 4%)}
+#menu ol{list-style:none;display:grid;gap:6px;columns:2;column-gap:6vw}
+@media(max-width:700px){#menu ol{columns:1}}
+#menu a{display:flex;gap:18px;align-items:baseline;font-size:clamp(1.05rem,2.4vw,1.7rem);font-weight:200;letter-spacing:.16em;text-transform:uppercase;padding:6px 0;break-inside:avoid}
+#menu a span{font-size:12px;color:var(--au);letter-spacing:.1em}
+#menu a:hover{color:var(--au2)}
+#mclose{position:absolute;top:22px;right:max(5vw,20px);background:none;border:0;color:var(--iv);font:300 28px Poppins;cursor:pointer}
+#menu .mfoot{margin-top:44px;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--au)}
+
+/* 01 QUEM FOI: linha do tempo horizontal */
+#bio{overflow:hidden}
+#bio .bio-head{position:absolute;top:96px;left:max(5vw,20px);z-index:3;display:flex;gap:18px;align-items:center}
+#bio .bio-head .h2{margin:0;font-size:clamp(1.1rem,2vw,1.6rem)}
+#bio .track{display:flex;height:100svh;width:max-content;align-items:center;padding:0 max(5vw,20px)}
+.pn{position:relative;width:min(78vw,980px);height:100%;display:grid;grid-template-columns:.95fr 1.05fr;gap:4vw;align-items:center;padding:150px 4vw 90px 0}
+.pn:first-child{width:min(84vw,1060px)}
+@media(max-width:820px){.pn,.pn:first-child{width:88vw;grid-template-columns:1fr;align-content:center;gap:18px;padding:150px 6vw 100px 0}}
+.pn .ph{position:relative;height:min(58svh,560px);overflow:hidden;border-radius:999px 999px 4px 4px;box-shadow:0 30px 70px rgba(14,19,15,.25)}
+.pn:nth-child(even) .ph{border-radius:4px 4px 999px 999px}
+@media(max-width:820px){.pn .ph{height:34svh;max-width:72vw}}
+.pn .ph img{width:100%;height:100%;object-fit:cover;filter:sepia(.15) saturate(.92)}
+.pn .ph::after{content:'';position:absolute;inset:0;border:1px solid rgba(169,139,91,.6);border-radius:inherit}
+.pn .yr{font-size:clamp(3rem,8vw,7.5rem);font-weight:200;letter-spacing:.04em;line-height:1;color:var(--au)}
+.pn h3{font-size:clamp(1.05rem,1.8vw,1.5rem);font-weight:300;letter-spacing:.16em;text-transform:uppercase;margin:14px 0 12px;color:var(--gk)}
+.pn p{max-width:44ch;font-size:clamp(.95rem,1.2vw,1.05rem);line-height:1.75;color:#2E3B2C}
+.pn .tg{margin-top:16px;font-size:13px}
+.pn .line{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(169,139,91,.35);z-index:-1}
+#bio .prog2{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:56px;height:1px;background:rgba(169,139,91,.3);z-index:3}
+#bio .prog2 i{position:absolute;inset:0;background:var(--au);transform-origin:left;transform:scaleX(0)}
+
+/* 02 INFLUÊNCIAS */
+#infl{height:340vh}
+#infl .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--gk)}
+#infl .bgph{position:absolute;inset:-6%;background:url(img/floresta-larga.jpg) center/cover;filter:blur(18px) saturate(.7) brightness(.45);transform:scale(1.1)}
+#infl .veil{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(14,19,15,.3),rgba(14,19,15,.85))}
+.lay{position:absolute;inset:0;padding:110px max(5vw,20px) 80px;display:grid;align-content:center;z-index:2}
+.lay2,.lay3{opacity:0;pointer-events:none}
+.lay2 .ql{font-size:clamp(1.2rem,2.8vw,2.3rem);font-weight:300;letter-spacing:.1em;line-height:1.35;text-transform:uppercase;padding-left:18px;border-left:1px solid var(--au);margin-bottom:22px;max-width:30ch;opacity:0;transform:translateY(24px);filter:blur(6px)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+@media(max-width:820px){.names{grid-template-columns:1fr;gap:26px}}
+.names ul{list-style:none}
+.names li{font-size:clamp(1.25rem,3.4vw,2.8rem);font-weight:200;letter-spacing:.12em;text-transform:uppercase;line-height:1.25;opacity:0;transform:translateY(20px)}
+.names li small{display:block;font-size:11px;letter-spacing:.3em;color:var(--au2);margin-bottom:4px}
+
+/* 03 imprensa: bloco do Estúdio 43 */
+.swap{display:grid}.swap>*{grid-area:1/1}.e43{opacity:0}
+.e43 p{font-size:clamp(.95rem,1.3vw,1.1rem);line-height:1.75;color:#2E3B2C;max-width:46ch;margin-top:10px}
+.imp-txt{position:relative}
+
+/* 04 O DISCO */
+#disco{height:460vh}
+#disco .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse at 30% 55%,#1c271d,#0B100C 70%)}
+.dk-in{position:relative;z-index:2;height:100%;padding:110px max(5vw,20px) 80px;display:grid;grid-template-columns:1.05fr .95fr;gap:4vw;align-items:center}
+@media(max-width:820px){.dk-in{grid-template-columns:1fr;align-content:start;gap:10px;padding-top:96px}}
+.turn{position:relative;height:min(56svh,520px);aspect-ratio:1.4;justify-self:start;max-width:100%}
+.dk-in>div:last-child{position:relative;z-index:4}
+@media(max-width:820px){.turn{height:auto;width:62vw;aspect-ratio:1.45}.crew li{padding:2px 0;font-size:.82rem}.crew{gap:2px}.fact .big{font-size:1.1rem}#disco .h2{margin:10px 0 8px}}
+.cover{position:absolute;left:0;top:50%;height:86%;aspect-ratio:1;translate:0 -50%;z-index:2;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.cover img{width:100%;height:100%;object-fit:cover}
+.vinyl{position:absolute;left:4%;top:50%;height:80%;aspect-ratio:1;translate:0 -50%;border-radius:50%;z-index:1;background:radial-gradient(circle,transparent 0 30%,rgba(255,255,255,.05) 30.5% 31%,transparent 31.5%),repeating-radial-gradient(circle,#0b0b0b 0 1.4px,#181818 1.4px 2.8px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.vinyl::before{content:'';position:absolute;inset:34%;border-radius:50%;background:url(img/cd.jpg) 20% 20%/220% auto}
+.vinyl::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 10%,rgba(255,255,255,.09) 14%,transparent 20% 60%,rgba(255,255,255,.06) 64%,transparent 70%)}
+.vinyl .hole{position:absolute;left:50%;top:50%;width:3%;aspect-ratio:1;border-radius:50%;background:#0B100C;translate:-50% -50%;z-index:2}
+.tracks{position:absolute;inset:-8% -12%;pointer-events:none;z-index:3}
+.tracks span{position:absolute;font-size:clamp(9px,1vw,12px);letter-spacing:.3em;text-transform:uppercase;color:var(--au2);white-space:nowrap;opacity:0;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+.facts{position:relative;min-height:260px}
+@media(max-width:820px){.facts{min-height:220px}}
+.fact{position:absolute;inset:0;opacity:0}
+.fact .big{font-size:clamp(1.25rem,2.6vw,2.1rem);font-weight:300;letter-spacing:.12em;line-height:1.35;text-transform:uppercase;padding-left:18px;border-left:1px solid var(--au)}
+.fact p{margin-top:14px;max-width:44ch;opacity:.85;line-height:1.75}
+.crew{list-style:none;display:grid;gap:8px;margin-top:6px}
+.crew li{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid rgba(169,139,91,.3);padding:6px 0;font-size:clamp(.9rem,1.2vw,1.05rem);letter-spacing:.14em;text-transform:uppercase}
+.crew li span{color:var(--au2);font-size:11px;letter-spacing:.24em}
+
+/* 05 NA TV */
+#tv{height:280vh}
+#tv .stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#070907;display:grid;place-items:center}
+.crt{position:relative;width:min(80vw,880px);aspect-ratio:4/3;max-height:64svh;margin-top:90px;border-radius:6% / 8%;background:linear-gradient(160deg,#2a2b26,#121310);padding:3.2%;box-shadow:0 40px 100px rgba(0,0,0,.7),inset 0 2px 0 rgba(255,255,255,.08)}
+@media(max-width:820px){.crt{width:92vw}}
+.scr{position:relative;width:100%;height:100%;border-radius:9% / 11%;overflow:hidden;background:#000;box-shadow:inset 0 0 60px rgba(0,0,0,.9)}
+.scr video{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.9)}
+.scr .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px);mix-blend-mode:multiply;pointer-events:none}
+.scr .glass{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.14),transparent 45%),radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.75));pointer-events:none}
+.scr .on{position:absolute;inset:0;background:#000;display:grid;place-items:center}
+.scr .on i{width:100%;height:2px;background:#e9f2e6;box-shadow:0 0 18px #e9f2e6;transform:scaleX(0)}
+.tvplay{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:4;width:84px;height:84px;border-radius:50%;border:1px solid rgba(236,232,220,.7);background:rgba(14,19,15,.35);backdrop-filter:blur(4px);color:var(--iv);display:grid;place-items:center;cursor:pointer;opacity:0}
+.tvtxt{position:absolute;left:max(5vw,20px);top:96px;z-index:3}
+.tvtxt .h2{font-size:clamp(1.1rem,2vw,1.6rem);margin:12px 0 8px}
+.knobs{position:absolute;right:-3.2%;top:16%;display:none}
+
+/* 06 PARCERIAS e 09 FOTOGRAFIAS: faixas arrastáveis */
+.strip{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x proximity;padding:20px max(5vw,20px) 40px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.it{flex:none;scroll-snap-align:start;width:auto}
+.it button{display:block;border:0;padding:0;background:none;cursor:zoom-in;position:relative}
+.it img{height:min(52svh,460px);width:auto;max-width:none;object-fit:cover;filter:sepia(.12);transition:transform 1s cubic-bezier(.22,1,.36,1),filter .6s;pointer-events:none}
+.it:nth-child(3n+1) button{border-radius:999px 999px 4px 4px;overflow:hidden}
+.it:nth-child(3n+2) img{height:min(42svh,380px)}
+.it:nth-child(3n+2){align-self:end}
+.it:nth-child(3n) button{border-radius:4px;overflow:hidden}
+.it button:hover img{transform:scale(1.06);filter:none}
+.it figcaption{margin-top:12px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;max-width:34ch;line-height:1.6}
+.ivory .it figcaption{color:#4b5a4a}
+.deep .it figcaption,.green .it figcaption{color:var(--au2)}
+.dragnote{display:flex;gap:16px;align-items:center;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--au);padding:0 max(5vw,20px)}
+.ivory .dragnote{color:#8a7046}
+.dragnote i{flex:1;height:1px;background:currentColor;opacity:.4}
+.partners{font-size:clamp(1rem,1.9vw,1.5rem);font-weight:200;letter-spacing:.14em;text-transform:uppercase;line-height:1.9;max-width:60ch;color:var(--g2)}
+.partners b{font-weight:300;color:var(--gk)}
+.partners em{font-style:normal;color:var(--au)}
+.rooms{display:flex;flex-wrap:wrap;gap:8px 26px;margin:26px 0 10px}
+.rooms button{background:none;border:0;border-bottom:1px solid transparent;padding:4px 0;color:var(--iv);opacity:.55;font:400 11px Poppins;letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
+.rooms button.on{opacity:1;border-color:var(--au);color:var(--au2)}
+
+/* 07 OUTRAS VOZES */
+#vozes{overflow:hidden}
+#vozes .vtrack{display:flex;height:100svh;width:max-content;align-items:center;gap:7vw;padding:0 max(5vw,20px)}
+.vhead{width:min(60vw,560px);flex:none}
+@media(max-width:820px){.vhead{width:84vw}}
+.vz{flex:none;display:grid;gap:10px;max-width:70vw}
+.vz .art{font-size:clamp(2.2rem,7vw,6.4rem);font-weight:200;letter-spacing:.06em;line-height:1;text-transform:uppercase;white-space:nowrap}
+.vz .song{font-size:clamp(.9rem,1.4vw,1.15rem);letter-spacing:.22em;text-transform:uppercase;color:var(--au2)}
+.vz a{justify-self:start}
+.vz.alt .art{-webkit-text-stroke:1px var(--au2);color:transparent}
+.vtail{flex:none;width:min(70vw,620px)}
+.vtail p{font-size:clamp(1.1rem,2.4vw,2rem);font-weight:200;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+
+/* 08 OBRAS E EDITORAS */
+.bigN{font-size:clamp(7rem,22vw,18rem);font-weight:200;line-height:.9;color:var(--au);letter-spacing:-.02em}
+.obras{display:grid;grid-template-columns:.9fr 1.1fr;gap:5vw;align-items:center}
+@media(max-width:820px){.obras{grid-template-columns:1fr}}
+.logos{display:grid;grid-template-columns:repeat(2,1fr);gap:46px 40px;align-items:center;margin-top:20px}
+.logos figure{display:grid;gap:10px;justify-items:start}
+.logos img{height:64px;width:auto;opacity:.88}
+.logos figcaption{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#8a7046}
+
+/* 10 HOJE */
+#hoje{overflow:hidden}
+#hoje .bgph{position:absolute;inset:-5%;background:url(img/hero.jpg) center 30%/cover;filter:blur(30px) saturate(.5) brightness(.2)}
+#hoje>*{position:relative}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:40px}
+@media(max-width:820px){.stats{grid-template-columns:1fr 1fr}}
+.st b{display:block;font-size:clamp(2.4rem,5.4vw,4.6rem);font-weight:200;color:var(--au2);line-height:1;letter-spacing:.02em}
+.st span{display:block;margin-top:10px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
+.doors{list-style:none;margin-top:30px;border-top:1px solid rgba(169,139,91,.4)}
+.doors a{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:28px 0;border-bottom:1px solid rgba(169,139,91,.4)}
+.doors .dn{font-size:13px;color:var(--au)}
+.doors .dt{font-size:clamp(1.2rem,3vw,2.4rem);font-weight:200;letter-spacing:.14em;text-transform:uppercase;transition:letter-spacing .6s,color .4s}
+.doors .dd{display:block;font-size:12px;letter-spacing:.1em;text-transform:none;opacity:.7;margin-top:4px}
+.doors .ar{font-size:22px;color:var(--au);transition:transform .5s}
+.doors a:hover .dt{letter-spacing:.2em;color:var(--au2)}.doors a:hover .ar{transform:translateX(8px)}
+form.contact{display:grid;gap:26px;max-width:640px;margin-top:20px}
+.contact label{display:grid;gap:6px;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--au)}
+.contact input,.contact textarea{background:none;border:0;border-bottom:1px solid rgba(236,232,220,.35);color:var(--iv);font:300 16px Poppins;padding:8px 0;outline:none}
+.contact input:focus,.contact textarea:focus{border-color:var(--au2)}
+.contact textarea{min-height:90px;resize:vertical}
+.sitefoot{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;padding:40px max(5vw,20px) 110px;font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--au);border-top:1px solid rgba(169,139,91,.3)}
+.sitefoot a:hover{color:var(--au2)}
+
+
+#bioFull{position:fixed;inset:0;z-index:85;background:var(--iv);color:var(--gk);overflow-y:auto;overscroll-behavior:contain;clip-path:inset(100% 0 0 0);transition:clip-path 1s cubic-bezier(.77,0,.18,1);visibility:hidden}
+#bioFull.open{clip-path:inset(0 0 0 0);visibility:visible}
+#bfx{position:fixed;top:18px;right:max(5vw,20px);background:none;border:0;color:var(--gk);font:200 34px Poppins;cursor:pointer;z-index:2}
+.bf{display:none;max-width:760px;margin:0 auto;padding:110px max(6vw,22px) 140px}
+.bf.on{display:block}
+.bf .lab,.bf .num{color:#8a7046}
+.bf .h2{font-size:clamp(1.8rem,4vw,3rem);margin:14px 0 8px}
+.bfsub{font-size:clamp(1rem,1.5vw,1.15rem);opacity:.8;line-height:1.7;margin-bottom:50px;padding-left:18px;border-left:1px solid var(--au)}
+.bf section{display:grid;grid-template-columns:54px 1fr;gap:14px;padding:30px 0;border-top:1px solid rgba(169,139,91,.35)}
+.bf section .num{font-size:15px;font-weight:300;padding-top:4px}
+.bf h3{font-size:clamp(1rem,1.6vw,1.25rem);font-weight:400;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px}
+.bf p{font-size:clamp(1rem,1.25vw,1.08rem);line-height:1.9;color:#2E3B2C}
+.bfend{margin-top:40px;font-size:10px!important;letter-spacing:.42em;text-transform:uppercase;color:#8a7046!important}
+@media(max-width:820px){#bio .bio-head .bfopen{display:none}}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:80;background:rgba(8,11,9,.94);display:none;place-items:center;padding:6vh 5vw}
+#lb.open{display:grid}
+#lb img{max-height:80svh;max-width:90vw;width:auto;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+#lb p{margin-top:16px;text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--au2)}
+#lb button{position:absolute;background:none;border:0;color:var(--iv);cursor:pointer;font:200 30px Poppins}
+#lbx{top:20px;right:max(5vw,20px)}#lbp{left:2vw;top:50%}#lbn{right:2vw;top:50%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="lg" href="#capa"><b>EDNEY FERNANDES</b><i>ACERVO MUSICAL</i></a>
+  <div class="hr"><span class="langs" aria-label="Idioma"><button data-l="pt">PT</button><button data-l="en">EN</button><button data-l="es">ES</button></span><button id="mbtn" type="button" aria-label="Abrir menu"><span>Menu</span><i><b></b><b></b></i></button></div>
+</header>
+<nav id="menu" aria-label="Capítulos">
+  <button id="mclose" type="button" aria-label="Fechar menu">×</button>
+  <ol>
+    <li><a href="#capa"><span>00</span>Apresentação</a></li>
+    <li><a href="#bio"><span>01</span>Quem foi</a></li>
+    <li><a href="#infl"><span>02</span>Influências</a></li>
+    <li><a href="#imprensa"><span>03</span>A imprensa</a></li>
+    <li><a href="#disco"><span>04</span>O disco</a></li>
+    <li><a href="#tv"><span>05</span>Na TV</a></li>
+    <li><a href="#parc"><span>06</span>Parcerias</a></li>
+    <li><a href="#vozes"><span>07</span>Outras vozes</a></li>
+    <li><a href="#obras"><span>08</span>Obras e editoras</a></li>
+    <li><a href="#fotos"><span>09</span>Fotografias</a></li>
+    <li><a href="#hoje"><span>10</span>Hoje</a></li>
+  </ol>
+  <p class="mfoot">Acervo Edney Fernandes · Compositor</p>
+</nav>
+
+<main>
+<!-- 00 -->
+<section id="capa"><div class="stick">
+  <canvas id="velvet" aria-hidden="true"></canvas><span class="grain" aria-hidden="true"></span>
+  <div class="capa-in">
+    <div>
+      <svg class="ill" id="violao" viewBox="0 0 80 150" aria-hidden="true"><path d="M40 4 L40 40"/><path d="M34 4 h12 v10 h-12 z"/><path d="M36 40 C18 42 16 62 26 70 C10 80 10 112 24 126 C34 136 46 136 56 126 C70 112 70 80 54 70 C64 62 62 42 44 40 Z"/><circle cx="40" cy="92" r="9"/><line x1="36" y1="40" x2="36" y2="118"/><line x1="44" y1="40" x2="44" y2="118"/><path d="M30 118 h20"/></svg>
+      <div class="chap"><span class="rule" id="r0"></span><div><p class="num">00</p><p class="lab">Apresentação</p></div></div>
+      <h1 class="ttl"><span class="ln" data-s="EDNEY"></span><span class="ln" data-s="FERNANDES"></span></h1>
+      <p class="sub">Obras que o tempo não apagou.</p>
+      <span class="tag lt" id="t0">Compositor · Cantor · Percussionista</span><br>
+      <button class="listen" id="listen" type="button"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="listenTxt">Ouvir enquanto navega</span></button>
+    </div>
+    <div style="position:relative;display:grid;place-items:center">
+      <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+      <div class="arch" id="arch"><img src="img/hero.jpg" alt="Edney Fernandes sorrindo, entre plantas"></div>
+    </div>
+  </div>
+  <div class="foot"><span>Acervo Edney Fernandes · Compositor</span><span>Role ↓</span></div>
+  <div id="curtain"></div>
+</div></section>
+
+<!-- 01 QUEM FOI -->
+<section id="bio" class="sec ivory">
+  <div class="paper"></div>
+  <div class="bio-head"><span class="num">01</span><div><p class="lab">Quem foi</p></div><button class="ulink bfopen" type="button" style="color:#8a7046;margin-left:14px">Ler a biografia completa <span class="ar">→</span></button></div>
+  <div class="track" id="bioTrack">
+    <article class="pn">
+      <div class="ph"><img src="img/carteira-jovem.jpg" alt="Edney ainda jovem, na foto da carteira de trabalho"></div>
+      <div><p class="yr">1977</p><h3>São Miguel Paulista</h3><p>Edney Fernandes nasce na Zona Leste de São Paulo. Aos 16 anos começa a cantar no coral de uma igreja evangélica. É ali que a voz aparece.</p><span class="tag tg">Cantor · Compositor · Violonista · Percussionista</span></div>
+    </article>
+    <article class="pn">
+      <div class="ph"><img src="img/m/edney-back-vocal-luiz-menino-e-outros.jpg" alt="Edney no estúdio com músicos"></div>
+      <div><p class="yr">Anos 90</p><h3>Da noite aos estúdios</h3><p>Passa pelos palcos da noite e vira assistente de produção ao lado de Maestro Jobam, Lua Lafaiete e Ronaldo Marques. Grava como backing vocal com Dedé Paraízo e o grupo Privilégio, e toca percussão no Terra Brasil.</p></div>
+    </article>
+    <article class="pn">
+      <div class="ph"><img src="img/m/grupo-com-jorge-canuto.jpg" alt="Edney com o grupo de Jorge Canuto"></div>
+      <div><p class="yr">Os grupos</p><h3>Toque de Sedução · Sereno · Canuto Brasil</h3><p>Antes de ter o nome na capa, Ed canta em grupos do pagode paulista. No Grupo Sereno, é o vocalista.</p></div>
+    </article>
+    <article class="pn">
+      <div class="ph"><img src="img/m/netinho-de-paula-edney-f-claudinho-luiz-e-valtinho-jota.jpg" alt="Netinho de Paula, Edney, Claudinho Luiz e Valtinho Jota"></div>
+      <div><p class="yr">Vozes</p><h3>No estúdio com grandes artistas</h3><p>Grava com nomes como Netinho de Paula. Suas músicas passam a ser cantadas por Exaltasamba, Chrigor, Príncipe Reinaldo, Karametade, Imaginasamba e outros.</p></div>
+    </article>
+    <article class="pn">
+      <div class="ph"><img src="img/cd.jpg" alt="Capa do CD Ed e a Tripulação"></div>
+      <div><p class="yr">2000</p><h3>Ed &amp; A Tripulação</h3><p>Com o irmão Edmar, forma o grupo. Uma fita com sete músicas chega à Continental e vira disco: A Hora É Essa.</p></div>
+    </article>
+    <article class="pn">
+      <div class="ph"><img src="img/m/valtinho-jota-thais-saccomani-edney-fernandes.jpg" alt="Valtinho Jota, Thaís Saccomani e Edney Fernandes"></div>
+      <div><p class="yr">2000 a 2004</p><h3>As composições</h3><p>Compõe com Thaís Saccomani e Valtinho Jota. Deixa um conjunto de obras inéditas que hoje começam a ser reveladas.</p></div>
+    </article>
+    <article class="pn">
+      <div class="ph"><img src="img/rg-2004.jpg" alt="Carteira de identidade de Edney Fernandes de Sousa"></div>
+      <div><p class="yr">2004</p><h3>A trajetória é interrompida</h3><p>Edney parte aos 27 anos. As músicas continuam.</p></div>
+    </article>
+    <article class="pn">
+      <div class="ph"><img src="img/floresta-larga.jpg" alt="Edney sorrindo de braços abertos" style="object-position:44% 30%"></div>
+      <div><p class="yr">Hoje</p><h3>O acervo segue</h3><p>As obras seguem tocando, ganhando novas vozes e chegando a novas gerações. O acervo continua revelando o que ele deixou.</p><button class="ulink bfopen" type="button" style="margin-top:22px;color:#8a7046">Ler a biografia completa <span class="ar">→</span></button></div>
+    </article>
+  </div>
+  <div class="prog2"><i id="bioBar"></i></div>
+</section>
+
+<!-- 02 INFLUÊNCIAS -->
+<section id="infl"><div class="stick">
+  <div class="bgph"></div><div class="veil"></div><span class="grain" aria-hidden="true"></span>
+  <div class="lay lay1">
+    <svg class="ill" id="pandeiro" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="44"/><circle cx="55" cy="55" r="36"/><ellipse cx="55" cy="9" rx="7" ry="3"/><ellipse cx="55" cy="101" rx="7" ry="3"/><ellipse cx="9" cy="55" rx="3" ry="7"/><ellipse cx="101" cy="55" rx="3" ry="7"/><ellipse cx="22" cy="22" rx="5" ry="3"/><ellipse cx="88" cy="88" rx="5" ry="3"/><ellipse cx="88" cy="22" rx="5" ry="3"/><ellipse cx="22" cy="88" rx="5" ry="3"/></svg>
+    <div class="chap"><span class="rule" id="r2"></span><div><p class="num">02</p><p class="lab">Influências</p></div></div>
+    <h2 class="h2" id="h2i">O samba, o soul e a música negra americana</h2>
+    <p class="lead" id="li">A obra de Edney transita entre o pagode paulista dos anos 90, o samba rock e a soul music brasileira. Um som que nasce no quintal, carrega a matriz africana, conversa com a soul americana e faz parte da identidade do nosso Brasil.</p>
+  </div>
+  <div class="lay lay2">
+    <p class="lab" style="margin-bottom:22px">Nas palavras dele, sobre o som</p>
+    <p class="ql">Não viemos só do samba.</p>
+    <p class="ql">Procuramos um som mais limpo, como na música americana.</p>
+    <p class="ql">Poucos instrumentos. O repique tem que ser percebido.</p>
+    <span class="tag lt">Revista CAVACO, 2000</span>
+  </div>
+  <div class="lay lay3">
+    <div class="names">
+      <ul><li><small>Raízes</small>Fundo de Quintal</li><li>Jorge Aragão</li><li>Almir Guineto</li><li>Cacique de Ramos</li></ul>
+      <ul><li><small>Diálogos</small>Jorge Ben Jor</li><li>Djavan</li><li>Gonzaguinha</li><li>Banda Black Rio</li></ul>
+    </div>
+  </div>
+  <div class="foot"><span>Acervo Edney Fernandes · Compositor</span><span>02 / 10</span></div>
+</div></section>
+
+<!-- 03 IMPRENSA -->
+<section id="imprensa"><div class="stick">
+  <div class="paper"></div>
+  <div class="imp-in">
+    <div class="imp-txt">
+      <svg class="ill cuica" id="cuica" viewBox="0 0 120 110" aria-hidden="true"><ellipse cx="52" cy="22" rx="34" ry="11"/><path d="M18 22 L24 92"/><path d="M86 22 L80 92"/><ellipse cx="52" cy="92" rx="28" ry="9"/><line x1="34" y1="30" x2="38" y2="96"/><line x1="46" y1="32" x2="47" y2="100"/><line x1="58" y1="32" x2="57" y2="100"/><line x1="70" y1="30" x2="66" y2="96"/><line x1="70" y1="8" x2="112" y2="-6"/></svg>
+      <div class="chap"><span class="rule" id="r1"></span><div><p class="num">03</p><p class="lab">A imprensa</p></div></div>
+      <div class="swap"><div class="imp-a">
+        <h2 id="h2">Em 2000, ele falou</h2>
+        <span class="tag" id="t1">Revista CAVACO · "Levantando Vôo", por Juliana Washington</span>
+      </div>
+      <div class="e43">
+        <h2 style="font-size:clamp(1.3rem,2.6vw,2.2rem);font-weight:300;letter-spacing:.14em;text-transform:uppercase;line-height:1.35;margin-top:20px">No Estúdio 43</h2>
+        <p>O jornal registrou a festa de inauguração do estúdio A, no Estúdio 43, de Toninho e Ângela. A casa trouxe da Holanda mesas de som de última geração e reuniu músicos e produtores do samba paulista.</p>
+        <p>Ed aparece na foto ao lado de Ronaldo Marques e Lua Lafaiete, parceiros dos tempos de estúdio.</p>
+      </div></div>
+    </div>
+    <div class="stage">
+      <div class="clip" id="clip"><img src="img/jornal.jpg" alt="Recorte de jornal sobre a inauguração do estúdio A, no Estúdio 43"><span class="tag cliptag">Estúdio 43 · Ed com Ronaldo Marques e Lua Lafaiete</span></div>
+      <div class="mag" id="mag"><img src="img/cavaco.jpg" alt="Revista CAVACO: Levantando Vôo, sobre Ed e a Tripulação"><p class="cap">Revista CAVACO · "Levantando Vôo"</p></div>
+      <div class="quote" id="quote"><p class="lab" style="color:#8a7046">Nas palavras dele</p>
+        <p class="ql">Sempre tivemos vontade de montar uma coisa nossa.</p>
+        <p class="ql">Ninguém aqui veio de família rica.</p>
+        <p class="ql">Se você não tem talento, o público percebe e cobra.</p>
+        <p class="ql">Noites de Verão revela a nossa verdadeira identidade.</p>
+        <span class="tag">Revista CAVACO, 2000</span></div>
+    </div>
+  </div>
+  <span class="hint">Continue rolando</span>
+  <div class="foot"><span>Acervo Edney Fernandes · Compositor</span><span>03 / 10</span></div>
+</div></section>
+
+<!-- 04 O DISCO -->
+<section id="disco"><div class="stick">
+  <span class="grain" aria-hidden="true"></span>
+  <div class="dk-in">
+    <div class="turn" id="turn">
+      <div class="vinyl" id="vinyl"><span class="hole"></span></div>
+      <div class="cover" id="cover"><img src="img/cd.jpg" alt="Capa do disco A Hora É Essa, de Ed e a Tripulação"></div>
+      <div class="tracks" id="tracks">
+        <span style="left:58%;top:2%">A Hora É Essa</span><span style="left:78%;top:18%;animation-delay:-1s">Noites de Verão</span><span style="left:86%;top:40%;animation-delay:-2s">Jeito de Feiticeira</span><span style="left:80%;top:62%;animation-delay:-3s">Infinita Paixão</span><span style="left:62%;top:84%;animation-delay:-4s">Faz de Conta</span><span style="left:40%;top:96%;animation-delay:-1.5s">Alô Amor</span><span style="left:94%;top:80%;animation-delay:-2.5s">Sentir Você</span><span style="left:46%;top:-6%;animation-delay:-3.5s">Momentos de Tristeza</span><span style="left:100%;top:6%;animation-delay:-.5s">Será Que É Pra Ficar</span>
+      </div>
+    </div>
+    <div>
+      <div class="chap"><span class="rule" id="r4"></span><div><p class="num">04</p><p class="lab">O disco</p></div></div>
+      <h2 class="h2" id="h2d">A Hora É Essa</h2>
+      <span class="tag lt" style="font-size:13px">2000 · Continental / East West, hoje Warner Music</span>
+      <div class="facts" style="margin-top:26px">
+        <div class="fact"><p class="big">O único CD lançado oficialmente por Edney.</p><p>Catorze faixas. Sete são composições dele.</p></div>
+        <div class="fact"><p class="big">Era para ser Coisa de Pele.</p><p>Uma homenagem a Jorge Aragão. A gravadora pediu um nome que chamasse mais atenção.</p></div>
+        <div class="fact"><p class="big">Ed e o quê?</p><p>A ideia era que as pessoas perguntassem. Assim o grupo teria mais uma chance de falar o nome e explicar.</p></div>
+        <div class="fact"><p class="big">A música de trabalho foi palpite de Arnaldo Saccomani.</p><p>O produtor disse que aquela faixa seria o cartão de visita do grupo. Ela foi para as rádios.</p></div>
+        <div class="fact"><p class="lab" style="margin-bottom:10px">A tripulação</p><ul class="crew"><li>Ed <span>voz</span></li><li>Edmar <span>cavaco</span></li><li>Marcelo <span>violão</span></li><li>Marco Antônio <span>percussão</span></li><li>PC <span>percussão geral</span></li></ul></div>
+      </div>
+      <button class="ulink" id="playDisc" type="button" style="margin-top:20px">Ouvir A Hora É Essa <span class="ar">→</span></button>
+    </div>
+  </div>
+  <div class="foot"><span>Acervo Edney Fernandes · Compositor</span><span>04 / 10</span></div>
+</div></section>
+
+<!-- 05 NA TV -->
+<section id="tv"><div class="stick">
+  <div class="tvtxt"><div class="chap"><span class="rule" id="r5" style="height:80px"></span><div><p class="num">05</p><p class="lab">Na TV</p><h2 class="h2">Ao vivo no Programa Gutto Moreno</h2><span class="tag lt" style="font-size:12px">Ed &amp; A Tripulação · A Hora É Essa</span></div></div></div>
+  <div class="crt" id="crt">
+    <div class="scr">
+      <video id="tvv" src="media/tv-loop.mp4" poster="media/poster.jpg" muted loop playsinline preload="metadata"></video>
+      <div class="scan"></div><div class="glass"></div>
+      <div class="on" id="tvon"><i id="tvline"></i></div>
+    </div>
+    <button class="tvplay" id="tvplay" type="button" aria-label="Assistir"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+  </div>
+  <div class="foot"><span>Acervo Edney Fernandes · Compositor</span><span>05 / 10</span></div>
+</div></section>
+
+<!-- 06 PARCERIAS -->
+<section id="parc" class="sec ivory">
+  <div class="pad" style="padding-bottom:40px">
+    <div class="chap rv"><span class="rule" style="height:80px"></span><div><p class="num">06</p><p class="lab">Parcerias</p></div></div>
+    <h2 class="h2 rv">Quem esteve ao lado dele</h2>
+    <p class="partners rv"><b>Ronaldo Marques</b> <em>·</em> Arnaldo Saccomani <em>·</em> <b>Maestro Jobam</b> <em>·</em> Lua Lafaiete <em>·</em> <b>Thaís Saccomani</b> <em>·</em> Valtinho Jota <em>·</em> <b>Netinho de Paula</b> <em>·</em> Claudinho Luiz <em>·</em> <b>Marcelo Lombardo</b></p>
+  </div>
+  <p class="dragnote"><span>Arraste</span><i></i><span>Toque para ampliar</span></p>
+  <div class="strip" id="pstrip">
+    <figure class="it"><button type="button"><img loading="lazy" src="img/m/netinho-de-paula-edney-f-claudinho-luiz-e-valtinho-jota.jpg" alt=""></button><figcaption>Com Netinho de Paula, Claudinho Luiz e Valtinho Jota</figcaption></figure>
+    <figure class="it"><button type="button"><img loading="lazy" src="img/m/valtinho-jota-thais-saccomani-edney-fernandes.jpg" alt=""></button><figcaption>Com Valtinho Jota e Thaís Saccomani</figcaption></figure>
+    <figure class="it"><button type="button"><img loading="lazy" src="img/m/edney-com-marcelo-lombardo.jpg" alt=""></button><figcaption>Com Marcelo Lombardo, no estúdio</figcaption></figure>
+    <figure class="it"><button type="button"><img loading="lazy" src="img/m/edney-e-thais-saccomani.jpg" alt=""></button><figcaption>Com Thaís Saccomani</figcaption></figure>
+    <figure class="it"><button type="button"><img loading="lazy" src="img/m/valtinho-jota-thais-saccomani-marcelo-lombardo-mel.jpg" alt=""></button><figcaption>Valtinho Jota, Thaís Saccomani, Marcelo Lombardo e Mel</figcaption></figure>
+    <figure class="it"><button type="button"><img loading="lazy" src="img/m/edney-back-vocal-luiz-menino-e-outros.jpg" alt=""></button><figcaption>No estúdio, com Luiz Menino</figcaption></figure>
+    <figure class="it"><button type="button"><img loading="lazy" src="img/m/edney-papacaca-e-grupo.jpg" alt=""></button><figcaption>Com Papacaça e grupo</figcaption></figure>
+    <figure class="it"><button type="button"><img loading="lazy" src="img/m/grupo-com-jorge-canuto.jpg" alt=""></button><figcaption>Com Jorge Canuto</figcaption></figure>
+  </div>
+  <div class="secfoot"><span>Acervo Edney Fernandes · Compositor</span><span>06 / 10</span></div>
+</section>
+
+<!-- 07 OUTRAS VOZES -->
+<section id="vozes" class="sec green">
+  <div class="vtrack" id="vTrack">
+    <div class="vhead">
+      <div class="chap"><span class="rule" style="height:80px"></span><div><p class="num">07</p><p class="lab">Outras vozes</p></div></div>
+      <h2 class="h2">As obras dele na voz de outros artistas</h2>
+      <p class="lead">Músicas compostas por Edney que ganharam o Brasil na voz de grandes nomes do pagode.</p>
+    </div>
+    <div class="vz"><p class="art">Péricles</p><p class="song">com Thiaguinho · No Fundo dos Meus Olhos</p><a class="ulink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=hpzDEIy5P0M">Ouvir <span class="ar">↗</span></a></div>
+    <div class="vz alt"><p class="art">Exaltasamba</p><p class="song">Te Vejo na TV · Deixa Rolar</p><a class="ulink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ED8T13zi81Y">Ouvir <span class="ar">↗</span></a></div>
+    <div class="vz"><p class="art">Chrigor</p><p class="song">É Só Saudade</p><a class="ulink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=YEAiDCOk3os">Ouvir <span class="ar">↗</span></a></div>
+    <div class="vz alt"><p class="art">Gamação</p><p class="song">Por Toda a Vida</p><a class="ulink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=vvw74QZd4MA">Ouvir <span class="ar">↗</span></a></div>
+    <div class="vz"><p class="art">Os Mulekes</p><p class="song">História de Amor</p><a class="ulink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=1MmWj1gfjTo">Ouvir <span class="ar">↗</span></a></div>
+    <div class="vz alt"><p class="art">Grupo Percepção</p><p class="song">Meu Desejo</p><a class="ulink" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=3PZq8C8XAjY">Ouvir <span class="ar">↗</span></a></div>
+    <div class="vtail"><p class="lab" style="margin-bottom:14px">E também</p><p>Karametade · Príncipe Reinaldo · Imaginasamba</p><a class="ulink" style="margin-top:22px" target="_blank" rel="noopener" href="https://youtube.com/playlist?list=PLWdLlVPAUdC-TnxOH35yS4nua3NlH2jna">Playlist completa <span class="ar">↗</span></a></div>
+  </div>
+</section>
+
+<!-- 08 OBRAS E EDITORAS -->
+<section id="obras" class="sec ivory">
+  <div class="paper"></div>
+  <div class="pad obras">
+    <div>
+      <div class="chap rv"><span class="rule" style="height:80px"></span><div><p class="num">08</p><p class="lab">Obras e editoras</p></div></div>
+      <p class="bigN" id="n44" data-n="44">0</p>
+      <h2 class="h2 rv" style="margin-top:6px">Obras registradas</h2>
+      <p class="lead rv">Edney é autor associado à ABRAMUS. As obras dele estão nas editoras abaixo, e o disco do Ed &amp; A Tripulação hoje pertence à Warner Music.</p>
+    </div>
+    <div class="logos">
+      <figure class="rv"><img src="img/logo/warner-chappell.png" alt="Warner Chappell Music"><figcaption>Editora</figcaption></figure>
+      <figure class="rv"><img src="img/logo/sony-music-publishing.png" alt="Sony Music Publishing"><figcaption>Editora</figcaption></figure>
+      <figure class="rv"><img src="img/logo/peermusic.png" alt="Peermusic"><figcaption>Editora</figcaption></figure>
+      <figure class="rv"><img src="img/logo/abramus.png" alt="ABRAMUS"><figcaption>Associação de autores</figcaption></figure>
+      <figure class="rv"><img src="img/logo/warner-music.png" alt="Warner Music Brasil"><figcaption>Gravadora do disco</figcaption></figure>
+    </div>
+  </div>
+  <div class="secfoot"><span>Acervo Edney Fernandes · Compositor</span><span>08 / 10</span></div>
+</section>
+
+<!-- 09 FOTOGRAFIAS -->
+<section id="fotos" class="sec deep">
+  <div class="pad" style="padding-bottom:20px">
+    <div class="chap rv"><span class="rule" style="height:80px"></span><div><p class="num">09</p><p class="lab">Fotografias</p></div></div>
+    <h2 class="h2 rv">O arquivo, por salas</h2>
+    <div class="rooms rv" id="rooms"><button class="on" data-r="all">Todas</button><button data-r="ret">Retratos</button><button data-r="est">Estúdio e palco</button><button data-r="enc">Encontros</button><button data-r="fam">Família</button><button data-r="dis">Discos e imprensa</button></div>
+  </div>
+  <p class="dragnote"><span>Arraste</span><i></i><span>Toque para ampliar</span></p>
+  <div class="strip" id="fstrip">
+    <figure class="it" data-r="ret"><button type="button"><img loading="lazy" src="img/hero.jpg" alt=""></button><figcaption>Retrato</figcaption></figure>
+    <figure class="it" data-r="est"><button type="button"><img loading="lazy" src="img/m/edney-roda-de-samba.jpg" alt=""></button><figcaption>Roda de samba</figcaption></figure>
+    <figure class="it" data-r="ret"><button type="button"><img loading="lazy" src="img/retrato-verde.jpg" alt=""></button><figcaption>Retrato da época do disco</figcaption></figure>
+    <figure class="it" data-r="enc"><button type="button"><img loading="lazy" src="img/m/marcos-vanessa-jackson.jpg" alt=""></button><figcaption>Com Marcos, Vanessa e Jackson</figcaption></figure>
+    <figure class="it" data-r="fam"><button type="button"><img loading="lazy" src="img/m/edney-beijando-gabriela-no-rosto.jpg" alt=""></button><figcaption>Com a filha, Gabriela</figcaption></figure>
+    <figure class="it" data-r="est"><button type="button"><img loading="lazy" src="img/m/edney-com-marcelo-lombardo.jpg" alt=""></button><figcaption>No estúdio</figcaption></figure>
+    <figure class="it" data-r="dis"><button type="button"><img loading="lazy" src="img/cd.jpg" alt=""></button><figcaption>Ed &amp; A Tripulação, 2000</figcaption></figure>
+    <figure class="it" data-r="enc"><button type="button"><img loading="lazy" src="img/m/edney-2pessoas.jpg" alt=""></button><figcaption>Encontro</figcaption></figure>
+    <figure class="it" data-r="fam"><button type="button"><img loading="lazy" src="img/m/gabriela-beijando-edney-no-rosto.jpg" alt=""></button><figcaption>Com a filha, Gabriela</figcaption></figure>
+    <figure class="it" data-r="dis"><button type="button"><img loading="lazy" src="img/m/terra-brasil-pagode-de-mesa-3.jpg" alt=""></button><figcaption>Terra Brasil · Pagode de Mesa 3</figcaption></figure>
+    <figure class="it" data-r="enc"><button type="button"><img loading="lazy" src="img/m/edney-papacaca-e-grupo.jpg" alt=""></button><figcaption>Com Papacaça e grupo</figcaption></figure>
+    <figure class="it" data-r="dis"><button type="button"><img loading="lazy" src="img/cavaco.jpg" alt=""></button><figcaption>Revista CAVACO</figcaption></figure>
+    <figure class="it" data-r="dis"><button type="button"><img loading="lazy" src="img/jornal.jpg" alt=""></button><figcaption>Estúdio 43</figcaption></figure>
+    <figure class="it" data-r="ret"><button type="button"><img loading="lazy" src="img/carteira-jovem.jpg" alt=""></button><figcaption>Ainda jovem</figcaption></figure>
+  </div>
+  <div class="secfoot"><span>Acervo Edney Fernandes · Compositor</span><span>09 / 10</span></div>
+</section>
+
+<!-- 10 HOJE -->
+<section id="hoje" class="sec green">
+  <div class="bgph"></div>
+  <div class="pad">
+    <div class="chap rv"><span class="rule" style="height:80px"></span><div><p class="num">10</p><p class="lab">Hoje</p></div></div>
+    <h2 class="h2 rv">As obras seguem tocando</h2>
+    <div class="stats">
+      <div class="st rv"><b data-n="44">0</b><span>Obras registradas</span></div>
+      <div class="st rv"><b data-n="21" data-pre="+" data-suf=" mi">0</b><span>Streams</span></div>
+      <div class="st rv"><b data-n="20" data-pre="+">0</b><span>Países</span></div>
+      <div class="st rv"><b data-n="205">0</b><span>Playlists ativas</span></div>
+    </div>
+
+    <p class="lab rv" style="margin-top:110px">Três portas</p>
+    <ul class="doors">
+      <li class="rv"><a href="https://open.spotify.com/playlist/0N4ki83JuTs7b5sSHozx8a" target="_blank" rel="noopener"><span class="dn">I</span><span class="dt">Ouvir as obras<span class="dd">Spotify e YouTube oficiais do acervo</span></span><span class="ar">→</span></a></li>
+      <li class="rv"><a href="#contato" data-subj="Licenciamento de obra"><span class="dn">II</span><span class="dt">Licenciar uma obra<span class="dd">Para artistas, produtores, filmes e publicidade</span></span><span class="ar">→</span></a></li>
+      <li class="rv"><a href="#contato" data-subj="Instituto Edney Fernandes"><span class="dn">III</span><span class="dt">Conhecer o Instituto<span class="dd">Projeto cultural na Zona Leste de São Paulo</span></span><span class="ar">→</span></a></li>
+    </ul>
+
+    <div id="contato" style="margin-top:110px">
+      <p class="lab rv">Contato</p>
+      <h2 class="h2 rv">Escreva para o acervo</h2>
+      <form class="contact rv" id="cform">
+        <label>Nome<input name="n" required autocomplete="name"></label>
+        <label>E-mail<input name="e" type="email" required autocomplete="email"></label>
+        <label>Assunto<input name="s" id="csubj" placeholder="Sobre o que você quer falar"></label>
+        <label>Mensagem<textarea name="m" required></textarea></label>
+        <button class="ulink" type="submit" style="justify-self:start">Enviar mensagem <span class="ar">→</span></button>
+      </form>
+    </div>
+  </div>
+  <footer class="sitefoot">
+    <span>Acervo Edney Fernandes · Compositor</span>
+    <span><a href="https://www.instagram.com/edneyfernandesoficial" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.youtube.com/@EdneyFernandesOficial" target="_blank" rel="noopener">YouTube</a> · <a href="https://open.spotify.com/playlist/0N4ki83JuTs7b5sSHozx8a" target="_blank" rel="noopener">Spotify</a></span>
+    <span>contact@edneyfernandes.com</span>
+  </footer>
+</section>
+</main>
+
+<div id="bioFull" role="dialog" aria-modal="true" aria-label="Biografia completa" data-lenis-prevent><button id="bfx" type="button" aria-label="Fechar">×</button><article class="bf" lang="pt" data-l="pt"><p class="lab">Biografia</p><h2 class="h2">Edney Fernandes</h2><p class="bfsub">Cantor, compositor, violonista e percussionista de São Miguel Paulista, Zona Leste de São Paulo.</p><section><span class="num">01</span><div><h3>Origem</h3><p>Edney Fernandes de Sousa nasceu em 1977, em São Miguel Paulista. Começou a cantar aos 16 anos, no coral de uma igreja evangélica, e logo levou a voz para as boates da cidade. As referências vinham de casa e da rua: Jorge Ben Jor, Djavan, Marisa Monte e Gonzaguinha, ao lado do samba do Fundo de Quintal, de Jorge Aragão e de Almir Guineto.</p></div></section><section><span class="num">02</span><div><h3>Os estúdios e os grupos</h3><p>A carreira profissional começou nos grupos do pagode paulista: Toque de Sedução, Grupo Sereno, onde foi vocalista, e Canuto Brasil. Nos estúdios, trabalhou como assistente de produção com Maestro Jobam, Lua Lafaiete e Ronaldo Marques, uma escola que formou o ouvido dele e a forma de entender o som. Gravou como backing vocal com Dedé Paraízo e o grupo Privilégio, e participou como percussionista e produtor assistente do Terra Brasil: Pagode de Mesa 3. Trabalhando para outros artistas, ganhava o direito de gravar uma música para o próprio disco.</p></div></section><section><span class="num">03</span><div><h3>Ed & A Tripulação</h3><p>Com o irmão Edmar, formou Ed & A Tripulação, com Marcelo no violão, Marco Antônio e PC na percussão. Uma demo autoral de sete músicas, feita com Ronaldo Marques, chegou à gravadora Continental e virou disco. A Hora É Essa saiu em 2000, pela East West/Continental, hoje Warner Music Brasil, com produção de Arnaldo Saccomani e arranjos do Maestro Jobam. São catorze faixas, sete delas compostas por Edney. Foi o único CD que ele lançou oficialmente. O nome do grupo foi pensado para provocar a pergunta "Ed e o quê?" e abrir espaço para explicar e ser lembrado.</p></div></section><section><span class="num">04</span><div><h3>Na imprensa</h3><p>A revista CAVACO dedicou ao grupo a matéria "Levantando Vôo", de Juliana Washington. Nela, Edney conta que o projeto quase se chamou Coisa de Pele, uma homenagem a Jorge Aragão, e fala de um som mais limpo, com poucos instrumentos e o repique em evidência, em diálogo com a música negra americana. Noites de Verão, parceria com Ronaldo Marques, era apontada pelo próprio grupo como a faixa que revelava a identidade deles. O jornal também registrou Ed ao lado de Ronaldo Marques e Lua Lafaiete na inauguração do estúdio A, no Estúdio 43.</p></div></section><section><span class="num">05</span><div><h3>Na voz de outros artistas</h3><p>As composições de Edney foram gravadas por Péricles, Thiaguinho, Exaltasamba, Chrigor, Gamação, Os Mulekes, Grupo Percepção, Karametade, Príncipe Reinaldo, Imaginasamba e outros. Entre 2000 e 2004, compôs com Thaís Saccomani e Valtinho Jota e deixou um conjunto de obras inéditas.</p></div></section><section><span class="num">06</span><div><h3>O acervo</h3><p>Em 2004, aos 27 anos, a trajetória de Edney foi interrompida. As músicas seguiram. O catálogo registrado na ABRAMUS soma 44 obras, editadas pela Warner Chappell, Sony Music Publishing e Peermusic. Somam mais de 21 milhões de streams em mais de 20 países e continuam chegando a novas gerações. O Acervo Edney Fernandes preserva essa obra e segue revelando o que ele deixou.</p></div></section><p class="bfend">Acervo Edney Fernandes · Compositor</p></article><article class="bf" lang="en" data-l="en"><p class="lab">Biography</p><h2 class="h2">Edney Fernandes</h2><p class="bfsub">Singer, songwriter, guitarist and percussionist from São Miguel Paulista, on the East Side of São Paulo.</p><section><span class="num">01</span><div><h3>Origins</h3><p>Edney Fernandes de Sousa was born in 1977 in São Miguel Paulista. He started singing at 16 in an evangelical church choir and soon took his voice to the city's nightclubs. His references came from home and from the street: Jorge Ben Jor, Djavan, Marisa Monte and Gonzaguinha, alongside the samba of Fundo de Quintal, Jorge Aragão and Almir Guineto.</p></div></section><section><span class="num">02</span><div><h3>Studios and groups</h3><p>His professional career began in São Paulo pagode groups: Toque de Sedução, Grupo Sereno, where he was the lead singer, and Canuto Brasil. In the studios he worked as a production assistant with Maestro Jobam, Lua Lafaiete and Ronaldo Marques, a school that shaped his ear and the way he understood sound. He recorded backing vocals with Dedé Paraízo and the group Privilégio, and took part in Terra Brasil: Pagode de Mesa 3 as percussionist and assistant producer. Working for other artists earned him the right to record a song of his own.</p></div></section><section><span class="num">03</span><div><h3>Ed & A Tripulação</h3><p>With his brother Edmar he formed Ed & A Tripulação, with Marcelo on guitar and Marco Antônio and PC on percussion. A seven song demo of original material, made with Ronaldo Marques, reached the Continental label and became an album. A Hora É Essa came out in 2000 on East West/Continental, now Warner Music Brasil, produced by Arnaldo Saccomani with arrangements by Maestro Jobam. It has fourteen tracks, seven of them written by Edney. It was the only CD he officially released. The group's name was chosen to make people ask "Ed and what?" and give them a chance to explain and be remembered.</p></div></section><section><span class="num">04</span><div><h3>In the press</h3><p>CAVACO magazine ran a feature on the group, "Levantando Vôo", by Juliana Washington. In it, Edney explains that the project was almost called Coisa de Pele, a tribute to Jorge Aragão, and describes a cleaner sound, with few instruments and the repique up front, in dialogue with Black American music. Noites de Verão, co-written with Ronaldo Marques, was named by the group as the track that revealed their true identity. A newspaper also pictured Ed with Ronaldo Marques and Lua Lafaiete at the opening of studio A at Estúdio 43.</p></div></section><section><span class="num">05</span><div><h3>In other artists' voices</h3><p>Edney's songs were recorded by Péricles, Thiaguinho, Exaltasamba, Chrigor, Gamação, Os Mulekes, Grupo Percepção, Karametade, Príncipe Reinaldo, Imaginasamba and others. Between 2000 and 2004 he wrote with Thaís Saccomani and Valtinho Jota and left a body of unreleased work.</p></div></section><section><span class="num">06</span><div><h3>The archive</h3><p>In 2004, at 27, Edney's journey was cut short. The songs carried on. His catalog registered with ABRAMUS has 44 works, published by Warner Chappell, Sony Music Publishing and Peermusic. They add up to more than 21 million streams in over 20 countries and keep reaching new generations. The Edney Fernandes Archive preserves this work and keeps revealing what he left behind.</p></div></section><p class="bfend">Acervo Edney Fernandes · Compositor</p></article><article class="bf" lang="es" data-l="es"><p class="lab">Biografía</p><h2 class="h2">Edney Fernandes</h2><p class="bfsub">Cantante, compositor, guitarrista y percusionista de São Miguel Paulista, Zona Este de São Paulo.</p><section><span class="num">01</span><div><h3>Origen</h3><p>Edney Fernandes de Sousa nació en 1977 en São Miguel Paulista. Empezó a cantar a los 16 años en el coro de una iglesia evangélica y pronto llevó su voz a las discotecas de la ciudad. Sus referencias venían de su casa y de la calle: Jorge Ben Jor, Djavan, Marisa Monte y Gonzaguinha, junto al samba de Fundo de Quintal, Jorge Aragão y Almir Guineto.</p></div></section><section><span class="num">02</span><div><h3>Los estudios y los grupos</h3><p>Su carrera profesional empezó en grupos del pagode paulista: Toque de Sedução, Grupo Sereno, donde fue vocalista, y Canuto Brasil. En los estudios trabajó como asistente de producción con Maestro Jobam, Lua Lafaiete y Ronaldo Marques, una escuela que formó su oído y su manera de entender el sonido. Grabó coros con Dedé Paraízo y el grupo Privilégio, y participó como percusionista y productor asistente en Terra Brasil: Pagode de Mesa 3. Trabajando para otros artistas, ganaba el derecho de grabar una canción propia.</p></div></section><section><span class="num">03</span><div><h3>Ed & A Tripulação</h3><p>Con su hermano Edmar formó Ed & A Tripulação, con Marcelo en guitarra y Marco Antônio y PC en percusión. Una demo de siete canciones propias, hecha con Ronaldo Marques, llegó a la discográfica Continental y se convirtió en disco. A Hora É Essa salió en 2000 por East West/Continental, hoy Warner Music Brasil, con producción de Arnaldo Saccomani y arreglos de Maestro Jobam. Son catorce temas, siete compuestos por Edney. Fue el único CD que lanzó oficialmente. El nombre del grupo fue pensado para que la gente preguntara "¿Ed y qué?" y abrir espacio para explicar y ser recordado.</p></div></section><section><span class="num">04</span><div><h3>En la prensa</h3><p>La revista CAVACO dedicó al grupo la nota "Levantando Vôo", de Juliana Washington. En ella, Edney cuenta que el proyecto casi se llamó Coisa de Pele, un homenaje a Jorge Aragão, y habla de un sonido más limpio, con pocos instrumentos y el repique en primer plano, en diálogo con la música negra estadounidense. Noites de Verão, compuesta con Ronaldo Marques, era señalada por el propio grupo como el tema que revelaba su identidad. Un periódico también registró a Ed junto a Ronaldo Marques y Lua Lafaiete en la inauguración del estudio A, en el Estúdio 43.</p></div></section><section><span class="num">05</span><div><h3>En la voz de otros artistas</h3><p>Las composiciones de Edney fueron grabadas por Péricles, Thiaguinho, Exaltasamba, Chrigor, Gamação, Os Mulekes, Grupo Percepção, Karametade, Príncipe Reinaldo, Imaginasamba y otros. Entre 2000 y 2004 compuso con Thaís Saccomani y Valtinho Jota y dejó un conjunto de obras inéditas.</p></div></section><section><span class="num">06</span><div><h3>El acervo</h3><p>En 2004, a los 27 años, la trayectoria de Edney se interrumpió. Las canciones siguieron. El catálogo registrado en ABRAMUS suma 44 obras, editadas por Warner Chappell, Sony Music Publishing y Peermusic. Suman más de 21 millones de reproducciones en más de 20 países y siguen llegando a nuevas generaciones. El Acervo Edney Fernandes preserva esta obra y sigue revelando lo que dejó.</p></div></section><p class="bfend">Acervo Edney Fernandes · Compositor</p></article></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button id="lbx" type="button" aria-label="Fechar">×</button><button id="lbp" type="button" aria-label="Anterior">‹</button><button id="lbn" type="button" aria-label="Próxima">›</button><div><img id="lbi" alt=""><p id="lbc"></p></div></div>
+
+<div id="player" role="region" aria-label="Player">
+  <button id="pp" type="button" aria-label="Tocar"><span class="mini"></span><svg id="ico" viewBox="0 0 24 24" width="16" height="16"><path id="icoP" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+  <div class="pinfo"><b id="tTit">A Hora É Essa</b><span id="tSub">Ed &amp; A Tripulação · versão do CD</span><i class="prog"><i id="bar"></i></i></div>
+  <button id="nx" type="button" aria-label="Próxima faixa"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M6 5l9 7-9 7zM16 5h2v14h-2z" fill="currentColor"/></svg></button>
+</div>
+<audio id="aud" src="media/a-hora-e-essa-cd.mp3" preload="none"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const I18N={en:{"Ler a biografia completa":"Read the full biography","Biografia completa":"Full biography","ACERVO MUSICAL": "MUSIC ARCHIVE", "Menu": "Menu", "Apresentação": "Introduction", "Quem foi": "Who he was", "Influências": "Influences", "A imprensa": "The press", "O disco": "The album", "Na TV": "On TV", "Parcerias": "Partnerships", "Outras vozes": "Other voices", "Obras e editoras": "Works and publishers", "Fotografias": "Photographs", "Hoje": "Today", "Acervo Edney Fernandes · Compositor": "Edney Fernandes Archive · Songwriter", "Obras que o tempo não apagou.": "Works that time did not erase.", "Compositor · Cantor · Percussionista": "Songwriter · Singer · Percussionist", "Ouvir enquanto navega": "Listen while you browse", "Role ↓": "Scroll ↓", "Edney Fernandes nasce na Zona Leste de São Paulo. Aos 16 anos começa a cantar no coral de uma igreja evangélica. É ali que a voz aparece.": "Edney Fernandes is born in the East Side of São Paulo. At 16 he starts singing in an evangelical church choir. That is where the voice shows up.", "Cantor · Compositor · Violonista · Percussionista": "Singer · Songwriter · Guitarist · Percussionist", "Anos 90": "The 90s", "Da noite aos estúdios": "From the night to the studios", "Passa pelos palcos da noite e vira assistente de produção ao lado de Maestro Jobam, Lua Lafaiete e Ronaldo Marques. Grava como backing vocal com Dedé Paraízo e o grupo Privilégio, e toca percussão no Terra Brasil.": "He plays the night stages and becomes a production assistant alongside Maestro Jobam, Lua Lafaiete and Ronaldo Marques. He records backing vocals with Dedé Paraízo and the group Privilégio, and plays percussion with Terra Brasil.", "Os grupos": "The groups", "Antes de ter o nome na capa, Ed canta em grupos do pagode paulista. No Grupo Sereno, é o vocalista.": "Before his name was on a cover, Ed sang in São Paulo pagode groups. In Grupo Sereno he was the lead singer.", "Vozes": "Voices", "No estúdio com grandes artistas": "In the studio with great artists", "Grava com nomes como Netinho de Paula. Suas músicas passam a ser cantadas por Exaltasamba, Chrigor, Príncipe Reinaldo, Karametade, Imaginasamba e outros.": "He records with names like Netinho de Paula. His songs start being sung by Exaltasamba, Chrigor, Príncipe Reinaldo, Karametade, Imaginasamba and others.", "Com o irmão Edmar, forma o grupo. Uma fita com sete músicas chega à Continental e vira disco: A Hora É Essa.": "With his brother Edmar, he forms the group. A tape with seven songs reaches the Continental label and becomes an album: A Hora É Essa.", "2000 a 2004": "2000 to 2004", "As composições": "The songs", "Compõe com Thaís Saccomani e Valtinho Jota. Deixa um conjunto de obras inéditas que hoje começam a ser reveladas.": "He writes with Thaís Saccomani and Valtinho Jota, leaving a body of unreleased work that is now beginning to be revealed.", "A trajetória é interrompida": "The journey is cut short", "Edney parte aos 27 anos. As músicas continuam.": "Edney passes away at 27. The songs carry on.", "O acervo segue": "The archive goes on", "As obras seguem tocando, ganhando novas vozes e chegando a novas gerações. O acervo continua revelando o que ele deixou.": "His works keep playing, finding new voices and reaching new generations. The archive keeps revealing what he left behind.", "O samba, o soul e a música negra americana": "Samba, soul and Black American music", "A obra de Edney transita entre o pagode paulista dos anos 90, o samba rock e a soul music brasileira. Um som que nasce no quintal, carrega a matriz africana, conversa com a soul americana e faz parte da identidade do nosso Brasil.": "Edney's work moves between 90s São Paulo pagode, samba rock and Brazilian soul. A sound born in the backyard, carrying African roots, in conversation with American soul and part of Brazil's identity.", "Nas palavras dele, sobre o som": "In his words, on the sound", "Não viemos só do samba.": "We didn't come only from samba.", "Procuramos um som mais limpo, como na música americana.": "We looked for a cleaner sound, like in American music.", "Poucos instrumentos. O repique tem que ser percebido.": "Few instruments. The repique has to be heard.", "Revista CAVACO, 2000": "CAVACO magazine, 2000", "Raízes": "Roots", "Diálogos": "Dialogues", "Em 2000, ele falou": "In 2000, he said", "Revista CAVACO · \"Levantando Vôo\", por Juliana Washington": "CAVACO magazine · \"Levantando Vôo\", by Juliana Washington", "No Estúdio 43": "At Estúdio 43", "O jornal registrou a festa de inauguração do estúdio A, no Estúdio 43, de Toninho e Ângela. A casa trouxe da Holanda mesas de som de última geração e reuniu músicos e produtores do samba paulista.": "The newspaper covered the opening party of studio A at Estúdio 43, owned by Toninho and Ângela. The studio brought state of the art mixing desks from the Netherlands and gathered musicians and producers from the São Paulo samba scene.", "Ed aparece na foto ao lado de Ronaldo Marques e Lua Lafaiete, parceiros dos tempos de estúdio.": "Ed appears in the photo next to Ronaldo Marques and Lua Lafaiete, partners from his studio years.", "Estúdio 43 · Ed com Ronaldo Marques e Lua Lafaiete": "Estúdio 43 · Ed with Ronaldo Marques and Lua Lafaiete", "Revista CAVACO · \"Levantando Vôo\"": "CAVACO magazine · \"Levantando Vôo\"", "Nas palavras dele": "In his words", "Sempre tivemos vontade de montar uma coisa nossa.": "We always wanted to build something of our own.", "Ninguém aqui veio de família rica.": "None of us came from a rich family.", "Se você não tem talento, o público percebe e cobra.": "If you don't have talent, the audience notices and calls you on it.", "Noites de Verão revela a nossa verdadeira identidade.": "Noites de Verão reveals our true identity.", "Continue rolando": "Keep scrolling", "2000 · Continental / East West, hoje Warner Music": "2000 · Continental / East West, now Warner Music", "O único CD lançado oficialmente por Edney.": "The only CD Edney officially released.", "Catorze faixas. Sete são composições dele.": "Fourteen tracks. Seven of them written by him.", "Era para ser Coisa de Pele.": "It was supposed to be called Coisa de Pele.", "Uma homenagem a Jorge Aragão. A gravadora pediu um nome que chamasse mais atenção.": "A tribute to Jorge Aragão. The label asked for a name that would draw more attention.", "Ed e o quê?": "Ed and what?", "A ideia era que as pessoas perguntassem. Assim o grupo teria mais uma chance de falar o nome e explicar.": "The idea was to make people ask. That gave the group one more chance to say the name and explain it.", "A música de trabalho foi palpite de Arnaldo Saccomani.": "The lead single was Arnaldo Saccomani's call.", "O produtor disse que aquela faixa seria o cartão de visita do grupo. Ela foi para as rádios.": "The producer said that track would be the group's calling card. It went to the radio.", "A tripulação": "The crew", "voz": "vocals", "cavaco": "cavaquinho", "violão": "guitar", "percussão": "percussion", "percussão geral": "percussion", "Ouvir A Hora É Essa": "Listen to A Hora É Essa", "Ao vivo no Programa Gutto Moreno": "Live on Programa Gutto Moreno", "Quem esteve ao lado dele": "Who stood beside him", "Arraste": "Drag", "Toque para ampliar": "Tap to enlarge", "Com Netinho de Paula, Claudinho Luiz e Valtinho Jota": "With Netinho de Paula, Claudinho Luiz and Valtinho Jota", "Com Valtinho Jota e Thaís Saccomani": "With Valtinho Jota and Thaís Saccomani", "Com Marcelo Lombardo, no estúdio": "With Marcelo Lombardo, in the studio", "Com Thaís Saccomani": "With Thaís Saccomani", "Valtinho Jota, Thaís Saccomani, Marcelo Lombardo e Mel": "Valtinho Jota, Thaís Saccomani, Marcelo Lombardo and Mel", "No estúdio, com Luiz Menino": "In the studio, with Luiz Menino", "Com Papacaça e grupo": "With Papacaça and band", "Com Jorge Canuto": "With Jorge Canuto", "As obras dele na voz de outros artistas": "His songs in other artists' voices", "Músicas compostas por Edney que ganharam o Brasil na voz de grandes nomes do pagode.": "Songs written by Edney that reached all of Brazil through great names of pagode.", "com Thiaguinho · No Fundo dos Meus Olhos": "with Thiaguinho · No Fundo dos Meus Olhos", "Ouvir": "Listen", "E também": "And also", "Playlist completa": "Full playlist", "Obras registradas": "Registered works", "Edney é autor associado à ABRAMUS. As obras dele estão nas editoras abaixo, e o disco do Ed & A Tripulação hoje pertence à Warner Music.": "Edney is a songwriter member of ABRAMUS. His works are with the publishers below, and the Ed & A Tripulação album now belongs to Warner Music.", "Editora": "Publisher", "Associação de autores": "Songwriters' society", "Gravadora do disco": "Album label", "O arquivo, por salas": "The archive, room by room", "Todas": "All", "Retratos": "Portraits", "Estúdio e palco": "Studio and stage", "Encontros": "Encounters", "Família": "Family", "Discos e imprensa": "Records and press", "Retrato": "Portrait", "Roda de samba": "Samba circle", "Retrato da época do disco": "Portrait from the album years", "Com Marcos, Vanessa e Jackson": "With Marcos, Vanessa and Jackson", "Com a filha, Gabriela": "With his daughter, Gabriela", "No estúdio": "In the studio", "Encontro": "Encounter", "Revista CAVACO": "CAVACO magazine", "Ainda jovem": "As a young man", "As obras seguem tocando": "The songs keep playing", "Streams": "Streams", "Países": "Countries", "Playlists ativas": "Active playlists", "Três portas": "Three doors", "Ouvir as obras": "Listen to the works", "Spotify e YouTube oficiais do acervo": "The archive's official Spotify and YouTube", "Licenciar uma obra": "License a work", "Para artistas, produtores, filmes e publicidade": "For artists, producers, film and advertising", "Conhecer o Instituto": "Visit the Institute", "Instituto Edney Fernandes, Zona Leste de São Paulo": "Instituto Edney Fernandes, East Side of São Paulo", "Contato": "Contact", "Escreva para o acervo": "Write to the archive", "Nome": "Name", "Assunto": "Subject", "Mensagem": "Message", "Enviar mensagem": "Send message", "Ed & A Tripulação · versão do CD": "Ed & A Tripulação · album version", "Ed & A Tripulação · ao vivo no Programa Gutto Moreno": "Ed & A Tripulação · live on Programa Gutto Moreno", "Abrir menu": "Open menu", "Capítulos": "Chapters", "Fechar menu": "Close menu", "Edney Fernandes sorrindo, entre plantas": "Edney Fernandes smiling among plants", "Ouvir este momento": "Watch this moment", "Sobre o que você quer falar": "What would you like to talk about", "Foto ampliada": "Enlarged photo", "Fechar": "Close", "Anterior": "Previous", "Próxima": "Next", "Tocar": "Play", "Pausar": "Pause", "Próxima faixa": "Next track", "Tocando: A Hora É Essa": "Now playing: A Hora É Essa", "Contato pelo site": "Contact from the website", "Licenciamento de obra": "Licensing a work", "Assistir": "Watch"},es:{"Ler a biografia completa":"Leer la biografía completa","Biografia completa":"Biografía completa","ACERVO MUSICAL": "ACERVO MUSICAL", "Menu": "Menú", "Apresentação": "Presentación", "Quem foi": "Quién fue", "Influências": "Influencias", "A imprensa": "La prensa", "O disco": "El disco", "Na TV": "En la TV", "Parcerias": "Colaboraciones", "Outras vozes": "Otras voces", "Obras e editoras": "Obras y editoras", "Fotografias": "Fotografías", "Hoje": "Hoy", "Acervo Edney Fernandes · Compositor": "Acervo Edney Fernandes · Compositor", "Obras que o tempo não apagou.": "Obras que el tiempo no borró.", "Compositor · Cantor · Percussionista": "Compositor · Cantante · Percusionista", "Ouvir enquanto navega": "Escuchar mientras navegas", "Role ↓": "Desliza ↓", "Edney Fernandes nasce na Zona Leste de São Paulo. Aos 16 anos começa a cantar no coral de uma igreja evangélica. É ali que a voz aparece.": "Edney Fernandes nace en la Zona Este de São Paulo. A los 16 años empieza a cantar en el coro de una iglesia evangélica. Ahí aparece la voz.", "Cantor · Compositor · Violonista · Percussionista": "Cantante · Compositor · Guitarrista · Percusionista", "Anos 90": "Años 90", "Da noite aos estúdios": "De la noche a los estudios", "Passa pelos palcos da noite e vira assistente de produção ao lado de Maestro Jobam, Lua Lafaiete e Ronaldo Marques. Grava como backing vocal com Dedé Paraízo e o grupo Privilégio, e toca percussão no Terra Brasil.": "Pasa por los escenarios de la noche y se vuelve asistente de producción junto a Maestro Jobam, Lua Lafaiete y Ronaldo Marques. Graba coros con Dedé Paraízo y el grupo Privilégio, y toca percusión en Terra Brasil.", "Os grupos": "Los grupos", "Antes de ter o nome na capa, Ed canta em grupos do pagode paulista. No Grupo Sereno, é o vocalista.": "Antes de tener su nombre en una portada, Ed canta en grupos del pagode paulista. En el Grupo Sereno es el vocalista.", "Vozes": "Voces", "No estúdio com grandes artistas": "En el estudio con grandes artistas", "Grava com nomes como Netinho de Paula. Suas músicas passam a ser cantadas por Exaltasamba, Chrigor, Príncipe Reinaldo, Karametade, Imaginasamba e outros.": "Graba con nombres como Netinho de Paula. Sus canciones pasan a ser cantadas por Exaltasamba, Chrigor, Príncipe Reinaldo, Karametade, Imaginasamba y otros.", "Com o irmão Edmar, forma o grupo. Uma fita com sete músicas chega à Continental e vira disco: A Hora É Essa.": "Con su hermano Edmar forma el grupo. Una cinta con siete canciones llega a Continental y se convierte en disco: A Hora É Essa.", "2000 a 2004": "2000 a 2004", "As composições": "Las composiciones", "Compõe com Thaís Saccomani e Valtinho Jota. Deixa um conjunto de obras inéditas que hoje começam a ser reveladas.": "Compone con Thaís Saccomani y Valtinho Jota. Deja un conjunto de obras inéditas que hoy empiezan a revelarse.", "A trajetória é interrompida": "La trayectoria se interrumpe", "Edney parte aos 27 anos. As músicas continuam.": "Edney parte a los 27 años. Las canciones siguen.", "O acervo segue": "El acervo sigue", "As obras seguem tocando, ganhando novas vozes e chegando a novas gerações. O acervo continua revelando o que ele deixou.": "Sus obras siguen sonando, ganando nuevas voces y llegando a nuevas generaciones. El acervo sigue revelando lo que dejó.", "O samba, o soul e a música negra americana": "El samba, el soul y la música negra estadounidense", "A obra de Edney transita entre o pagode paulista dos anos 90, o samba rock e a soul music brasileira. Um som que nasce no quintal, carrega a matriz africana, conversa com a soul americana e faz parte da identidade do nosso Brasil.": "La obra de Edney transita entre el pagode paulista de los años 90, el samba rock y el soul brasileño. Un sonido que nace en el patio, lleva la matriz africana, dialoga con el soul estadounidense y forma parte de la identidad de Brasil.", "Nas palavras dele, sobre o som": "En sus palabras, sobre el sonido", "Não viemos só do samba.": "No venimos solo del samba.", "Procuramos um som mais limpo, como na música americana.": "Buscamos un sonido más limpio, como en la música estadounidense.", "Poucos instrumentos. O repique tem que ser percebido.": "Pocos instrumentos. El repique tiene que escucharse.", "Revista CAVACO, 2000": "Revista CAVACO, 2000", "Raízes": "Raíces", "Diálogos": "Diálogos", "Em 2000, ele falou": "En 2000, él dijo", "Revista CAVACO · \"Levantando Vôo\", por Juliana Washington": "Revista CAVACO · \"Levantando Vôo\", por Juliana Washington", "No Estúdio 43": "En el Estúdio 43", "O jornal registrou a festa de inauguração do estúdio A, no Estúdio 43, de Toninho e Ângela. A casa trouxe da Holanda mesas de som de última geração e reuniu músicos e produtores do samba paulista.": "El periódico registró la fiesta de inauguración del estudio A, en el Estúdio 43, de Toninho y Ângela. La casa trajo de Holanda consolas de última generación y reunió a músicos y productores del samba paulista.", "Ed aparece na foto ao lado de Ronaldo Marques e Lua Lafaiete, parceiros dos tempos de estúdio.": "Ed aparece en la foto junto a Ronaldo Marques y Lua Lafaiete, compañeros de sus años de estudio.", "Estúdio 43 · Ed com Ronaldo Marques e Lua Lafaiete": "Estúdio 43 · Ed con Ronaldo Marques y Lua Lafaiete", "Revista CAVACO · \"Levantando Vôo\"": "Revista CAVACO · \"Levantando Vôo\"", "Nas palavras dele": "En sus palabras", "Sempre tivemos vontade de montar uma coisa nossa.": "Siempre tuvimos ganas de armar algo nuestro.", "Ninguém aqui veio de família rica.": "Ninguno de nosotros vino de familia rica.", "Se você não tem talento, o público percebe e cobra.": "Si no tienes talento, el público lo nota y te lo cobra.", "Noites de Verão revela a nossa verdadeira identidade.": "Noites de Verão revela nuestra verdadera identidad.", "Continue rolando": "Sigue deslizando", "2000 · Continental / East West, hoje Warner Music": "2000 · Continental / East West, hoy Warner Music", "O único CD lançado oficialmente por Edney.": "El único CD que Edney lanzó oficialmente.", "Catorze faixas. Sete são composições dele.": "Catorce temas. Siete son composiciones suyas.", "Era para ser Coisa de Pele.": "Iba a llamarse Coisa de Pele.", "Uma homenagem a Jorge Aragão. A gravadora pediu um nome que chamasse mais atenção.": "Un homenaje a Jorge Aragão. La discográfica pidió un nombre que llamara más la atención.", "Ed e o quê?": "¿Ed y qué?", "A ideia era que as pessoas perguntassem. Assim o grupo teria mais uma chance de falar o nome e explicar.": "La idea era que la gente preguntara. Así el grupo tendría una oportunidad más de decir el nombre y explicarlo.", "A música de trabalho foi palpite de Arnaldo Saccomani.": "El tema principal fue una apuesta de Arnaldo Saccomani.", "O produtor disse que aquela faixa seria o cartão de visita do grupo. Ela foi para as rádios.": "El productor dijo que ese tema sería la carta de presentación del grupo. Llegó a las radios.", "A tripulação": "La tripulación", "voz": "voz", "cavaco": "cavaquinho", "violão": "guitarra", "percussão": "percusión", "percussão geral": "percusión general", "Ouvir A Hora É Essa": "Escuchar A Hora É Essa", "Ao vivo no Programa Gutto Moreno": "En vivo en el Programa Gutto Moreno", "Quem esteve ao lado dele": "Quiénes estuvieron a su lado", "Arraste": "Arrastra", "Toque para ampliar": "Toca para ampliar", "Com Netinho de Paula, Claudinho Luiz e Valtinho Jota": "Con Netinho de Paula, Claudinho Luiz y Valtinho Jota", "Com Valtinho Jota e Thaís Saccomani": "Con Valtinho Jota y Thaís Saccomani", "Com Marcelo Lombardo, no estúdio": "Con Marcelo Lombardo, en el estudio", "Com Thaís Saccomani": "Con Thaís Saccomani", "Valtinho Jota, Thaís Saccomani, Marcelo Lombardo e Mel": "Valtinho Jota, Thaís Saccomani, Marcelo Lombardo y Mel", "No estúdio, com Luiz Menino": "En el estudio, con Luiz Menino", "Com Papacaça e grupo": "Con Papacaça y grupo", "Com Jorge Canuto": "Con Jorge Canuto", "As obras dele na voz de outros artistas": "Sus obras en la voz de otros artistas", "Músicas compostas por Edney que ganharam o Brasil na voz de grandes nomes do pagode.": "Canciones compuestas por Edney que recorrieron Brasil en la voz de grandes nombres del pagode.", "com Thiaguinho · No Fundo dos Meus Olhos": "con Thiaguinho · No Fundo dos Meus Olhos", "Ouvir": "Escuchar", "E também": "Y también", "Playlist completa": "Playlist completa", "Obras registradas": "Obras registradas", "Edney é autor associado à ABRAMUS. As obras dele estão nas editoras abaixo, e o disco do Ed & A Tripulação hoje pertence à Warner Music.": "Edney es autor asociado a ABRAMUS. Sus obras están en las editoras de abajo, y el disco de Ed & A Tripulação hoy pertenece a Warner Music.", "Editora": "Editora", "Associação de autores": "Asociación de autores", "Gravadora do disco": "Discográfica del disco", "O arquivo, por salas": "El archivo, por salas", "Todas": "Todas", "Retratos": "Retratos", "Estúdio e palco": "Estudio y escenario", "Encontros": "Encuentros", "Família": "Familia", "Discos e imprensa": "Discos y prensa", "Retrato": "Retrato", "Roda de samba": "Ronda de samba", "Retrato da época do disco": "Retrato de la época del disco", "Com Marcos, Vanessa e Jackson": "Con Marcos, Vanessa y Jackson", "Com a filha, Gabriela": "Con su hija, Gabriela", "No estúdio": "En el estudio", "Encontro": "Encuentro", "Revista CAVACO": "Revista CAVACO", "Ainda jovem": "De joven", "As obras seguem tocando": "Las obras siguen sonando", "Streams": "Reproducciones", "Países": "Países", "Playlists ativas": "Playlists activas", "Três portas": "Tres puertas", "Ouvir as obras": "Escuchar las obras", "Spotify e YouTube oficiais do acervo": "Spotify y YouTube oficiales del acervo", "Licenciar uma obra": "Licenciar una obra", "Para artistas, produtores, filmes e publicidade": "Para artistas, productores, cine y publicidad", "Conhecer o Instituto": "Conocer el Instituto", "Instituto Edney Fernandes, Zona Leste de São Paulo": "Instituto Edney Fernandes, Zona Este de São Paulo", "Contato": "Contacto", "Escreva para o acervo": "Escribe al acervo", "Nome": "Nombre", "Assunto": "Asunto", "Mensagem": "Mensaje", "Enviar mensagem": "Enviar mensaje", "Ed & A Tripulação · versão do CD": "Ed & A Tripulação · versión del CD", "Ed & A Tripulação · ao vivo no Programa Gutto Moreno": "Ed & A Tripulação · en vivo en el Programa Gutto Moreno", "Abrir menu": "Abrir menú", "Capítulos": "Capítulos", "Fechar menu": "Cerrar menú", "Edney Fernandes sorrindo, entre plantas": "Edney Fernandes sonriendo entre plantas", "Ouvir este momento": "Ver este momento", "Sobre o que você quer falar": "Sobre qué quieres hablar", "Foto ampliada": "Foto ampliada", "Fechar": "Cerrar", "Anterior": "Anterior", "Próxima": "Siguiente", "Tocar": "Reproducir", "Pausar": "Pausar", "Próxima faixa": "Siguiente tema", "Tocando: A Hora É Essa": "Sonando: A Hora É Essa", "Contato pelo site": "Contacto desde el sitio", "Licenciamento de obra": "Licencia de obra", "Assistir": "Ver"}};
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* idioma: PT, EN, ES */
+let lang=new URLSearchParams(location.search).get('lang');
+if(!lang){try{lang=localStorage.getItem('ef-lang')}catch(e){}}
+if(!lang){const n=(navigator.language||'pt').toLowerCase();lang=n.startsWith('pt')?'pt':n.startsWith('es')?'es':'en'}
+if(!['pt','en','es'].includes(lang))lang='pt';
+const T=x=>lang==='pt'?x:(I18N[lang][x]||x);
+if(lang!=='pt'){
+  document.documentElement.lang=lang==='en'?'en':'es';
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{const t=n.nodeValue.trim();if(t&&I18N[lang][t])n.nodeValue=n.nodeValue.replace(t,I18N[lang][t])});
+  $$('[placeholder],[aria-label],[alt]').forEach(el=>['placeholder','aria-label','alt'].forEach(a=>{const v=el.getAttribute(a);if(v&&I18N[lang][v])el.setAttribute(a,I18N[lang][v])}));
+  document.title=lang==='en'?'Edney Fernandes · Music Archive':'Edney Fernandes · Acervo Musical';
+  const md=$('meta[name=description]');if(md)md.content=lang==='en'?'Edney Fernandes, songwriter, singer and percussionist from São Miguel Paulista. Works that time did not erase.':'Edney Fernandes, compositor, cantante y percusionista de São Miguel Paulista. Obras que el tiempo no borró.';
+}
+$$('.langs button').forEach(b=>{b.classList.toggle('on',b.dataset.l===lang);b.onclick=()=>{try{localStorage.setItem('ef-lang',b.dataset.l)}catch(e){};const u=new URL(location.href);u.searchParams.set('lang',b.dataset.l);location.href=u.toString()}});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mob=innerWidth<820;
+
+/* letras e palavras */
+$$('.ttl .ln').forEach(l=>{l.innerHTML=[...l.dataset.s].map(c=>`<span class="ch">${c}</span>`).join('')});
+const words=el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ')};
+['#h2','#h2i','#h2d'].forEach(s=>words($(s)));
+
+/* traços que se desenham */
+const prep=svg=>$$('path,circle,ellipse,line',svg).forEach(p=>{const L=p.getTotalLength?p.getTotalLength():200;p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+['#violao','#cuica','#pandeiro'].forEach(s=>prep($(s)));
+
+/* biografia completa */
+const bfEl=$('#bioFull');$$('.bf').forEach(a=>a.classList.toggle('on',a.dataset.l===lang));
+const bfOpen=()=>{bfEl.classList.add('open');bfEl.scrollTop=0;if(window.__lenis)window.__lenis.stop();document.documentElement.style.overflow='hidden'};
+const bfClose=()=>{bfEl.classList.remove('open');if(window.__lenis)window.__lenis.start();document.documentElement.style.overflow=''};
+$$('.bfopen').forEach(b=>b.addEventListener('click',bfOpen));$('#bfx').onclick=bfClose;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&bfEl.classList.contains('open'))bfClose()});
+/* menu */
+const menu=$('#menu');
+$('#mbtn').onclick=()=>menu.classList.add('open');
+$('#mclose').onclick=()=>menu.classList.remove('open');
+$$('#menu a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+/* veludo verde vivo (WebGL) */
+const cv=$('#velvet'),gl=cv.getContext('webgl',{antialias:false,alpha:false});
+let mouse=[.6,.45],tm=[.6,.45],vis=true;
+if(gl){
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv*vec2(r.x/r.y,1.)*2.2;
+    float w=fb(q+vec2(t*.04,t*.02)+fb(q*1.3-t*.03)*1.6);
+    float folds=smoothstep(.35,.85,w);
+    vec2 mm=m*vec2(r.x/r.y,1.)*2.2;float light=exp(-distance(q,mm)*1.1);
+    vec3 deep=vec3(.055,.075,.06),mid=vec3(.12,.17,.125),hi=vec3(.2,.26,.19),gold=vec3(.66,.55,.36);
+    vec3 c=mix(deep,mid,folds);c=mix(c,hi,pow(folds,3.)*.8);
+    c+=gold*pow(max(0.,w-.62),2.)*.9*light;c+=hi*light*.35;
+    float vig=smoothstep(1.25,.25,distance(uv,vec2(.5,.55)));c*=.55+.6*vig;
+    gl_FragColor=vec4(c,1.);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const ur=gl.getUniformLocation(pr,'r'),ut=gl.getUniformLocation(pr,'t'),um=gl.getUniformLocation(pr,'m');
+  const scale=mob?.5:.65;
+  const rs=()=>{cv.width=Math.round(cv.clientWidth*scale);cv.height=Math.round(cv.clientHeight*scale);gl.viewport(0,0,cv.width,cv.height)};
+  rs();addEventListener('resize',rs);
+  const t0=performance.now();
+  const loop=()=>{if(vis){mouse[0]+=(tm[0]-mouse[0])*.05;mouse[1]+=(tm[1]-mouse[1])*.05;gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,(performance.now()-t0)/1000);gl.uniform2f(um,mouse[0],mouse[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}if(!reduce)requestAnimationFrame(loop)};loop();
+  const mv=(x,y)=>{tm=[x/innerWidth,1-y/innerHeight]};
+  addEventListener('pointermove',e=>mv(e.clientX,e.clientY),{passive:true});
+  addEventListener('touchmove',e=>e.touches[0]&&mv(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+  new IntersectionObserver(([e])=>vis=e.isIntersecting).observe($('#capa'));
+}
+
+/* player: o navegador só deixa tocar som depois de um toque */
+const aud=$('#aud'),pl=$('#player'),pp=$('#pp'),icoP=$('#icoP'),barEl=$('#bar'),lis=$('#listen'),lisT=$('#listenTxt');
+setTimeout(()=>pl.classList.add('show'),2600);
+const fade=(to,ms)=>{const from=aud.volume,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/ms);aud.volume=from+(to-from)*k;if(k<1)requestAnimationFrame(st);else if(to===0)aud.pause()};requestAnimationFrame(st)};
+const setUI=on=>{pl.classList.toggle('playing',on);lis.classList.toggle('playing',on);icoP.setAttribute('d',on?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5v14l11-7z');pp.setAttribute('aria-label',T(on?'Pausar':'Tocar'));lisT.textContent=T(on?'Tocando: A Hora É Essa':'Ouvir enquanto navega')};
+const toggle=()=>{if(aud.paused){aud.volume=0;aud.play().then(()=>{fade(.85,1800);setUI(true)}).catch(()=>{})}else{fade(0,700);setUI(false)}};
+pp.addEventListener('click',toggle);lis.addEventListener('click',toggle);
+aud.addEventListener('timeupdate',()=>{if(aud.duration)barEl.style.width=(aud.currentTime/aud.duration*100)+'%'});
+const TR=[{s:'media/a-hora-e-essa-cd.mp3',t:'A Hora É Essa',u:'Ed & A Tripulação · versão do CD'},{s:'media/a-hora-e-essa.mp3',t:'A Hora É Essa',u:'Ed & A Tripulação · ao vivo no Programa Gutto Moreno'}];let ti=0;
+const load=i=>{ti=(i+TR.length)%TR.length;aud.src=TR[ti].s;$('#tTit').textContent=TR[ti].t;$('#tSub').textContent=T(TR[ti].u);barEl.style.width='0'};
+const playTrack=i=>{if(ti!==i||aud.src.indexOf(TR[i].s)<0)load(i);aud.volume=.85;aud.play().then(()=>setUI(true)).catch(()=>{})};
+$('#nx').addEventListener('click',()=>{const was=!aud.paused;load(ti+1);if(was)playTrack(ti)});
+aud.addEventListener('ended',()=>{if(ti<TR.length-1)playTrack(ti+1);else{setUI(false);load(0)}});
+$('#playDisc').addEventListener('click',()=>playTrack(0));
+const tvv0=$('#tvv');let tvFull=false;
+$('#tvplay').addEventListener('click',()=>{if(!aud.paused){fade(0,500);setUI(false)}
+  tvFull=true;tvv0.src='media/gutto-moreno.mp4';tvv0.muted=false;tvv0.loop=false;tvv0.controls=true;tvv0.style.filter='none';$('#tvplay').style.display='none';tvv0.play().catch(()=>{})});
+tvv0.addEventListener('ended',()=>{tvFull=false;tvv0.controls=false;tvv0.muted=true;tvv0.loop=true;tvv0.src='media/tv-loop.mp4';tvv0.play().catch(()=>{});$('#tvplay').style.display=''});
+
+/* faixas arrastáveis + lightbox */
+$$('.strip').forEach(st=>{let d=false,x0=0,s0=0,moved=0;
+  st.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=true;moved=0;x0=e.clientX;s0=st.scrollLeft;st.classList.add('drag')});
+  addEventListener('pointermove',e=>{if(!d)return;moved=Math.abs(e.clientX-x0);st.scrollLeft=s0-(e.clientX-x0)});
+  addEventListener('pointerup',()=>{d=false;st.classList.remove('drag')});
+  st.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();moved=0}},true);
+});
+const lb=$('#lb'),lbi=$('#lbi'),lbc=$('#lbc');let group=[],gi=0;
+const show=i=>{gi=(i+group.length)%group.length;const f=group[gi];lbi.src=$('img',f).src;lbc.textContent=$('figcaption',f).textContent;if(window.gsap)gsap.fromTo(lbi,{scale:.7,opacity:0},{scale:1,opacity:1,duration:.7,ease:'expo.out'})};
+$$('.strip').forEach(st=>$$('.it button',st).forEach(b=>b.addEventListener('click',()=>{group=$$('.it',st).filter(f=>f.style.display!=='none');show(group.indexOf(b.parentElement));lb.classList.add('open')})));
+$('#lbx').onclick=()=>lb.classList.remove('open');$('#lbp').onclick=()=>show(gi-1);$('#lbn').onclick=()=>show(gi+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')show(gi+1);if(e.key==='ArrowLeft')show(gi-1)});
+/* salas da galeria */
+$$('#rooms button').forEach(b=>b.onclick=()=>{$$('#rooms button').forEach(x=>x.classList.toggle('on',x===b));const r=b.dataset.r;$$('#fstrip .it').forEach(f=>f.style.display=(r==='all'||f.dataset.r===r)?'':'none');$('#fstrip').scrollLeft=0});
+
+/* formulário: abre o e-mail com a mensagem pronta */
+$$('.doors a[data-subj]').forEach(a=>a.addEventListener('click',()=>{$('#csubj').value=T(a.dataset.subj)}));
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+  const body=`${f.get('m')}\n\n${f.get('n')}\n${f.get('e')}`;
+  location.href=`mailto:contact@edneyfernandes.com?subject=${encodeURIComponent(f.get('s')||T('Contato pelo site'))}&body=${encodeURIComponent(body)}`});
+
+/* vídeo da TV só roda quando está na tela */
+const tvv=$('#tvv');new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!tvFull)tvv.play().catch(()=>{})}else tvv.pause()}).observe($('#tv'));
+
+/* sem GSAP: mostra tudo */
+if(!window.gsap){document.documentElement.classList.add('nogsap');$$('.ch,.w,.rv,.lay2,.lay3,.ql,.names li,.fact,.tracks span,.e43').forEach(e=>{e.style.transform='none';e.style.opacity=1;e.style.filter='none'});$('.sub').style.opacity=1;$('#arch').style.clipPath='none';return}
+gsap.registerPlugin(ScrollTrigger);
+
+/* rolagem suave */
+let lenis=null;
+if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.085,smoothWheel:true});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.6}):t.scrollIntoView({behavior:'smooth'})}));
+
+/* entrada da capa */
+const intro=gsap.timeline({defaults:{ease:'expo.out'}});
+intro.from('#r0',{scaleY:0,duration:1.4},0)
+ .to('#violao path,#violao circle,#violao line',{strokeDashoffset:0,duration:2.2,stagger:.12,ease:'power2.inOut'},.1)
+ .to('.ttl .ln:nth-child(1) .ch',{y:0,duration:1.4,stagger:.06},.3)
+ .to('.ttl .ln:nth-child(2) .ch',{y:0,duration:1.4,stagger:.05},.55)
+ .to('.sub',{opacity:1,duration:1.6},1.3)
+ .from('#t0',{opacity:0,y:14,duration:1.2},1.6)
+ .to('#arch',{clipPath:'inset(0% 0 0 0 round 999px 999px 6px 6px)',duration:2,ease:'power4.inOut'},.4)
+ .from('#arch img',{scale:1.3,duration:2.6,ease:'power3.out'},.4);
+gsap.fromTo('.ring',{scale:1,opacity:.55},{scale:1.75,opacity:0,duration:3.6,stagger:1.2,repeat:-1,ease:'sine.out',delay:2});
+
+/* saída da capa */
+gsap.timeline({scrollTrigger:{trigger:'#capa',start:'top top',end:'bottom bottom',scrub:1}})
+ .to('#arch img',{yPercent:-12,ease:'none'},0)
+ .to('.ttl',{letterSpacing:'.22em',opacity:.25,ease:'none'},0)
+ .to('#arch',{scale:.88,ease:'none'},0)
+ .to('#curtain',{clipPath:'inset(0% 0 0 0)',ease:'power2.inOut',duration:.5},.5);
+
+/* 01 linha do tempo horizontal */
+const tr=$('#bioTrack');
+const dist=()=>tr.scrollWidth-innerWidth;
+const hz=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#bio',pin:true,scrub:1,end:()=>'+='+dist()*1.1,invalidateOnRefresh:true,onUpdate:s=>gsap.set('#bioBar',{scaleX:s.progress})}});
+$$('.pn').forEach((p,i)=>{
+  const ph=$('.ph',p),img=$('img',p),txt=$$('.yr,h3,p,.tg',p);
+  const st={trigger:p,containerAnimation:hz,start:'left 85%',end:'right 15%',scrub:true};
+  if(i>0)gsap.fromTo(ph,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',ease:'none',scrollTrigger:{trigger:p,containerAnimation:hz,start:'left 95%',end:'left 45%',scrub:true}});
+  gsap.fromTo(img,{scale:1.25,xPercent:-6},{scale:1.05,xPercent:6,ease:'none',scrollTrigger:st});
+  if(i>0)gsap.from(txt,{opacity:0,y:30,stagger:.08,ease:'none',scrollTrigger:{trigger:p,containerAnimation:hz,start:'left 70%',end:'left 35%',scrub:true}});
+});
+
+/* 02 influências */
+gsap.timeline({scrollTrigger:{trigger:'#infl',start:'top top',end:'bottom bottom',scrub:1.2}})
+ .from('#r2',{scaleY:0,duration:.4},0)
+ .to('#pandeiro circle,#pandeiro ellipse',{strokeDashoffset:0,stagger:.03,duration:.6},0)
+ .from('#h2i .w',{opacity:0,y:20,stagger:.04,duration:.3},.1)
+ .from('#li',{opacity:0,y:20,duration:.4},.4)
+ .to('#infl .bgph',{scale:1.25,duration:4,ease:'none'},0)
+ .to('.lay1',{opacity:0,y:-40,duration:.5},1.2)
+ .to('.lay2',{opacity:1,duration:.2},1.5)
+ .to('.lay2 .ql',{opacity:1,y:0,filter:'blur(0px)',stagger:.35,duration:.45},1.55)
+ .from('.lay2 .tag',{opacity:0,duration:.3},2.4)
+ .to('.lay2',{opacity:0,y:-40,duration:.5},2.9)
+ .to('.lay3',{opacity:1,duration:.2},3.2)
+ .to('.names li',{opacity:1,y:0,stagger:.12,duration:.4},3.25);
+
+/* 03 imprensa */
+gsap.set('#mag',{yPercent:110,rotation:-8,scale:.8});gsap.set('#clip',{xPercent:160,rotation:7});
+gsap.set('#h2 .w',{opacity:0,y:18});
+gsap.timeline({scrollTrigger:{trigger:'#imprensa',start:'top top',end:'bottom bottom',scrub:1.2}})
+ .from('#r1',{scaleY:0,duration:.4},0)
+ .to('#cuica path,#cuica ellipse,#cuica line',{strokeDashoffset:0,stagger:.04,duration:.6},0)
+ .to('#h2 .w',{opacity:1,y:0,stagger:.04,duration:.3},.1)
+ .from('#t1',{opacity:0,y:10,duration:.3},.4)
+ .to('#mag',{yPercent:0,rotation:-2,scale:.9,duration:1,ease:'power2.out'},.2)
+ .to('#mag',{rotation:0,scale:mob?1.05:1.12,duration:.8,ease:'power1.inOut'},1.2)
+ .to('#mag',{yPercent:-30,rotation:-6,scale:.7,opacity:0,duration:.9,ease:'power2.inOut'},2.3)
+ .to('#quote .lab',{opacity:1,duration:.3},2.5)
+ .to('#quote .ql',{opacity:1,y:0,filter:'blur(0px)',stagger:.35,duration:.45},2.6)
+ .to('#quote .tag',{opacity:1,duration:.3},3.9)
+ .to('#quote',{opacity:0,y:-30,duration:.5},4.3)
+ .to('.imp-a',{opacity:0,duration:.4},4.3)
+ .to('.e43',{opacity:1,duration:.5},4.6)
+ .to('#clip',{xPercent:0,rotation:3,duration:.9,ease:'power2.out'},4.4)
+ .to('#clip',{rotation:0,scale:mob?1:1.08,duration:.6},5.3)
+ .to('.cliptag',{opacity:1,duration:.3},5.5);
+
+/* 04 o disco */
+const facts=$$('.fact');
+gsap.set('#h2d .w',{opacity:0,y:20});
+const dk=gsap.timeline({scrollTrigger:{trigger:'#disco',start:'top top',end:'bottom bottom',scrub:1.2}});
+dk.from('#r4',{scaleY:0,duration:.3},0)
+ .to('#h2d .w',{opacity:1,y:0,stagger:.08,duration:.3},.05)
+ .from('#cover',{xPercent:-40,opacity:0,rotation:-4,duration:.6,ease:'power2.out'},0)
+ .to('#vinyl',{left:mob?'34%':'36%',duration:.9,ease:'power2.inOut'},.5)
+ .to('#tracks span',{opacity:.9,stagger:.12,duration:.3},1.1);
+facts.forEach((f,i)=>{const t=.6+i*.9;dk.fromTo(f,{opacity:0,y:30},{opacity:1,y:0,duration:.3},t);if(i<facts.length-1)dk.to(f,{opacity:0,y:-30,duration:.3},t+.65)});
+gsap.to('#vinyl',{rotation:360,duration:5,repeat:-1,ease:'none'});
+
+/* 05 na TV: acende, P&B, cor */
+gsap.timeline({scrollTrigger:{trigger:'#tv',start:'top top',end:'bottom bottom',scrub:1}})
+ .from('#r5',{scaleY:0,duration:.3},0)
+ .from('#crt',{scale:.82,duration:1},0)
+ .to('#tvline',{scaleX:1,duration:.4},.25)
+ .fromTo('#tvon',{opacity:1},{opacity:0,duration:.35},.65)
+ .fromTo('#tvv',{filter:'grayscale(1) contrast(1.2) brightness(1.4)'},{filter:'grayscale(1) contrast(1.15) brightness(.9)',duration:.3},.65)
+ .to('#tvplay',{opacity:1,duration:.3},1)
+ .to('#tvv',{filter:'grayscale(0) contrast(1.05) brightness(1)',duration:1.2},1.3)
+ .to('#crt',{scale:mob?1.02:1.08,duration:1.2},1.3);
+
+/* 07 outras vozes: horizontal */
+const vt=$('#vTrack');const vd=()=>vt.scrollWidth-innerWidth;
+const vz=gsap.to(vt,{x:()=>-vd(),ease:'none',scrollTrigger:{trigger:'#vozes',pin:true,scrub:1,end:()=>'+='+vd(),invalidateOnRefresh:true}});
+$$('.vz').forEach(v=>gsap.from($('.art',v),{yPercent:60,opacity:0,ease:'none',scrollTrigger:{trigger:v,containerAnimation:vz,start:'left 95%',end:'left 55%',scrub:true}}));
+
+/* revelações gerais */
+ScrollTrigger.batch('.rv',{start:'top 88%',onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1.1,stagger:.1,ease:'expo.out'})});
+/* números contando */
+$$('[data-n]').forEach(el=>{const o={v:0},n=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:2.2,ease:'power3.out',onUpdate:()=>el.textContent=pre+Math.round(o.v)+suf})})});
+/* fotos das faixas entram */
+$$('.strip').forEach(st=>gsap.from($$('.it',st).slice(0,5),{opacity:0,x:80,stagger:.1,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:st,start:'top 85%'}}));
+addEventListener('load',()=>ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
